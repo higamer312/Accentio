@@ -86,13 +86,13 @@ If the first recording shows no problem with a feature, skip it.
 
 Hear "better" in your own terms. Pick the goal you want (clearer in your accent, a second accent on demand, a steadier voice) and write down what would tell you that you reached it.
 
-- **No direct evidence yet.** No study measures satisfaction with a chosen accent change for Indian English speakers. Voice-training studies in other groups raise voice self-concept and self-reported voice quality, but they did not test accent change. Details are in the [review](../research/17-indian-english-and-diaspora.md).
+- **No direct evidence yet.** No study measures satisfaction with a chosen accent change for Indian English speakers. Voice-training studies in other groups raise voice quality, awareness of voice use, mental health and self-reported voice, but they did not test accent change. Details are in the [review](../research/17-indian-english-and-diaspora.md).
 - **Track it on its own (design choice).** Once a month, rate three things from 1 to 7: "I am satisfied with how my voice sounds"; "My voice sounds close to the voice I want"; "I feel confident in the situations I care about". Keep these apart from listener scores.
 - **Check with a listener too.** Feeling better is a real result, but it does not prove that strangers understand you more. Use the listener check below as well.
 
 ## Fair testing
 
 - **Use listeners who do not know Indian English**, as well as some who do. Familiarity changes the result.
-- **Test with sound only.** In a Florida study, listeners understood the same recordings less well when shown a South Asian face. In Montreal they did not ([Kutlu et al. 2022](https://doi.org/10.1186/s41235-022-00354-0), abstract only). Some difficulty comes from the listener's expectations, and practice cannot fix that.
+- **Test with sound only.** In a Gainesville, Florida study, listeners understood the same sentences less well when shown a South Asian face. In Montreal they did not ([Kutlu et al. 2022a](https://doi.org/10.1186/s41235-022-00354-0), abstract only). In another sample, South Asian faces lowered ratings for all three varieties (American, British and Indian English) and less diverse social networks gave higher accentedness ([Kutlu et al. 2022b](https://doi.org/10.1093/applin/amab072), abstract only). Some difficulty comes from the listener's expectations, and practice cannot fix that.
 - **Do not trust an app's errors alone.** Whisper made about 7.5 errors per 100 words for Telugu speakers of English, against 1.6 on a set of native-accent recordings ([Javed et al. 2023](https://arxiv.org/abs/2305.15760)). The two sets differ in more than accent.
 - **Do not let a chat model guess problems from your background.** In tests, models named the same few sounds whatever the speaker's first language ([details](../voice-sample-plans.md#do-not-let-a-chat-model-be-the-judge)).
