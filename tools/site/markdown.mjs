@@ -134,6 +134,13 @@ export function renderInline(text, rewrite = (href) => href) {
     }
     if ((ch === '*' || ch === '_') && text[i + 1] === ch) {
       const marker = ch + ch;
+      if (text[i + 2] === ch) {
+        const close3 = findEmphasisClose(text, i + 3, marker + ch, false);
+        if (close3 > i + 3) {
+          out += `<strong><em>${renderInline(text.slice(i + 3, close3), rewrite)}</em></strong>`;
+          i = close3 + 3; continue;
+        }
+      }
       const close = findEmphasisClose(text, i + 2, marker, false);
       if (close > i + 2) {
         out += `<strong>${renderInline(text.slice(i + 2, close), rewrite)}</strong>`;
@@ -162,7 +169,7 @@ export function renderInline(text, rewrite = (href) => href) {
 function isTableSeparator(line) {
   if (!line.includes('-')) return false;
   const cells = splitRow(line);
-  return cells.length > 0 && cells.every((c) => /^:?-{2,}:?$/.test(c));
+  return cells.length > 0 && cells.every((c) => /^:?-+:?$/.test(c));
 }
 
 function splitRow(line) {
