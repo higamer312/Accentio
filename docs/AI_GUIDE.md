@@ -23,7 +23,8 @@ Read [AGENTS.md](../AGENTS.md) first. It holds the non-negotiables. This file gi
 | Answer "what works for accents?" | [synthesis](synthesis.md) → [06-evidence](research/06-evidence-pronunciation-training.md) → [08-L1 features](research/08-comprehensibility-and-l1-features.md) |
 | Design or critique the daily session | [13-blueprint](research/13-synthesis-accentio-blueprint.md) → [07-HVPT](research/07-hvpt-and-motor-learning.md) → [training-plan](training-plan.md) |
 | Choose what a learner should practise | [08-L1 features](research/08-comprehensibility-and-l1-features.md) → [01-evidence tables](research/01-accent-intelligibility.md) → [synthesis](synthesis.md) |
-| Write an accent profile | [Telugu profile](profiles/telugu-influenced-indian-english.md) → [08](research/08-comprehensibility-and-l1-features.md) → [16 gaps](research/16-dead-ends-and-gaps.md) |
+| Write an accent profile | [Telugu profile](profiles/telugu-influenced-indian-english.md), [Spanish profile](profiles/spanish-influenced-english.md) → [17 Indian English](research/17-indian-english-and-diaspora.md) → [08](research/08-comprehensibility-and-l1-features.md) → [16 gaps](research/16-dead-ends-and-gaps.md) |
+| Plan for Indian English or diaspora speakers | [17 Indian English and diaspora](research/17-indian-english-and-diaspora.md) → [Telugu profile](profiles/telugu-influenced-indian-english.md) → [08](research/08-comprehensibility-and-l1-features.md) |
 | Design speech scoring / MVP pipeline | [11-assessment](research/11-assessment-ai-feasibility.md) → [04-speech technology](research/04-speech-technology.md) → [voice-sample-plans](voice-sample-plans.md) |
 | Add or review an AI provider route | [12-ai backends](research/12-ai-backends-byok.md) → [05-providers](research/05-ai-providers-and-landscape.md) → [decisions](decisions.md) |
 | Design habits, reminders, progress | [10-practice science](research/10-practice-science-and-habits.md) → [03-presentation and habits](research/03-presentation-and-habits.md) |
@@ -142,7 +143,7 @@ Add a row to [16-dead-ends-and-gaps.md](research/16-dead-ends-and-gaps.md). Neve
 
 **Add an accent profile**
 
-Copy the structure of [the Telugu profile](profiles/telugu-influenced-indian-english.md): cautions, what to check first (with grades), a track choice, exercises, an 8-week table, fair testing. Say clearly when evidence is thin.
+Copy the structure of [the Telugu profile](profiles/telugu-influenced-indian-english.md) or [the Spanish profile](profiles/spanish-influenced-english.md): cautions, can adults change it, what to check first (with grades), a track choice, exercises, an 8-week table, fair testing, sources. Say clearly when evidence is thin and which group the studies tested.
 
 **Update an AI provider page**
 
@@ -181,7 +182,9 @@ Search the repo for links to the old path and heading anchor; update them all. C
 | [research/14](research/14-glossary.md) | Glossary |
 | [research/15](research/15-resources.md) | Resources |
 | [research/16](research/16-dead-ends-and-gaps.md) | Dead ends and gaps |
+| [research/17](research/17-indian-english-and-diaspora.md) | Indian English, diaspora, training outcomes, "happiness with voice" |
 | [research/key-facts.json](research/key-facts.json) | Machine-readable facts |
 | [synthesis.md](synthesis.md) | Graded conclusions |
 | [training-plan.md](training-plan.md) | 8-week plan |
 | [voice-sample-plans.md](voice-sample-plans.md) | Voice-sample plans |
+| [profiles/](profiles/spanish-influenced-english.md) | Accent profiles (Telugu-influenced Indian English; Spanish-influenced English) |
