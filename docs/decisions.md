@@ -16,7 +16,7 @@ Short records of decisions that shape Accentio. **Decided** means we act on it. 
 | D10 | The daily session must work fully without any LLM | Decided | Privacy, cost and reliability; the LLM is an enhancement |
 | D11 | Scores come from audio analysis; the LLM explains and selects drills | Decided | Speech LLMs score poorly (r ≈ 0.21–0.25) and are confidently wrong about 40% of the time |
 | D12 | Never show speech-recognition word error rate as a pronunciation score | Decided | WER is 10–15% worse for non-native speech and the recogniser guesses from context |
-| D13 | v1 first languages | **Open** | Suggested: Spanish, Hindi/Urdu, Mandarin, Arabic, Portuguese. One profile exists: Telugu-influenced Indian English |
+| D13 | v1 first languages | **Open** | Suggested: Spanish, Hindi/Urdu, Mandarin, Arabic, Portuguese. Two profiles exist: Telugu-influenced Indian English and Spanish-influenced English |
 | D14 | Voice bank for listening training (HVPT) | **Open** | Needs 20–30 voices. Synthetic TTS or licensed real recordings? Check licences |
 | D15 | App stack | **Open** | Suggested: local-first web app (PWA) plus a small Python analysis service (MFA, Praat) |
 | D16 | Content licence for word lists, passages and audio | **Open** | Code is MIT; text and audio need their own statement. "Comma Gets a Cure" is free to use with its notice |
@@ -26,6 +26,7 @@ Short records of decisions that shape Accentio. **Decided** means we act on it. 
 | D20 | Do not delete dead ends; keep `docs/research/16-dead-ends-and-gaps.md` | Decided | Stops repeated searches and stops myths returning |
 | D21 | AI agent entry points: `AGENTS.md`, `CLAUDE.md` (imports it), `llms.txt`, `docs/AI_GUIDE.md` | Decided | The user asked for maximum AI understandability |
 | D22 | Build order: practice website, measurements, AI coach (Skill + MCP, then keys), sound flags, open release | **Practice website first: decided** on 28 December 2026. Later phases: proposed | See the [app design](superpowers/specs/2026-12-28-accentio-app-design.md). Would settle D7 and D15, and choose defaults for D13, D14 and D16 |
+| D23 | "Happiness with voice" means satisfaction with a chosen voice or accent change (moving toward the voice the speaker wants), not accepting stigma or pleasing listeners. Measure it separately from listener scores | Decided (28 December 2026) | The user's definition. No direct study was found for Indian or diaspora speakers; nearby voice-training evidence is in [17](research/17-indian-english-and-diaspora.md) |
 
 ## How to add a decision
 

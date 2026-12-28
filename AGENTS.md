@@ -43,10 +43,10 @@ Machine-readable facts: [docs/research/key-facts.json](docs/research/key-facts.j
 | `docs/synthesis.md` | Graded conclusions (A–D) |
 | `docs/training-plan.md` | 8-week, 12-minute daily plan |
 | `docs/voice-sample-plans.md` | What a plan from voice samples can do |
-| `docs/profiles/` | Accent profiles (first: Telugu-influenced Indian English) |
+| `docs/profiles/` | Accent profiles: Telugu-influenced Indian English; Spanish-influenced English |
 | `docs/research/00`–`05` | Executive summary; topic evidence tables |
 | `docs/research/06`–`13` | Focused guides and product blueprint |
-| `docs/research/14`–`16` | Glossary; resources; dead ends and gaps |
+| `docs/research/14`–`17` | Glossary; resources; dead ends and gaps; Indian English and diaspora review |
 | `docs/research/citation-checks.md` | How far key sources were checked |
 | `docs/research/key-facts.json` | Machine-readable facts |
 | `docs/research/references.bib` | BibTeX |
@@ -70,7 +70,8 @@ Machine-readable facts: [docs/research/key-facts.json](docs/research/key-facts.j
 | Explain the project to someone | `docs/research/00-executive-summary.md`, `README.md` |
 | Design the daily session or drills | `docs/research/13-synthesis-accentio-blueprint.md`, `07-hvpt-and-motor-learning.md`, `docs/training-plan.md` |
 | Choose practice targets | `docs/research/08-comprehensibility-and-l1-features.md`, `docs/synthesis.md` |
-| Plan an accent profile | `docs/profiles/telugu-influenced-indian-english.md`, `08`, `16` |
+| Plan an accent profile | `docs/profiles/telugu-influenced-indian-english.md`, `docs/profiles/spanish-influenced-english.md`, `08`, `17`, `16` |
+| Plan for Indian English or diaspora speakers | `docs/research/17-indian-english-and-diaspora.md`, `docs/profiles/telugu-influenced-indian-english.md`, `08` |
 | Build scoring from audio | `docs/research/11-assessment-ai-feasibility.md`, `04-speech-technology.md` |
 | Add an AI provider or route | `docs/research/12-ai-backends-byok.md`, `05-ai-providers-and-landscape.md` |
 | Design habits, reminders, progress UI | `docs/research/10-practice-science-and-habits.md`, `03-presentation-and-habits.md` |
