@@ -4,8 +4,8 @@
   "note": "Headline numbers and design rules for AI agents. Every number here is copied from the cited file; if this file and a research file disagree, the research file wins. Read AGENTS.md first.",
   "project": {
     "name": "Accentio",
-    "status": "research",
-    "code": "none yet",
+    "status": "first practice website (28 December 2026); no AI coach and no automatic speech score yet",
+    "code": "apps/web, packages/core, packages/content, tools/voices",
     "goal": "Help adults become easier to understand and more confident in their own voice through a 10-15 minute daily session, a plan built from voice samples, and an AI coach that tells them what to repeat.",
     "frame": "Accent addition, not accent removal. Comprehensibility first.",
     "layers": ["Clarity (core)", "Presence", "Voice"],
@@ -47,7 +47,7 @@
       "Fluency: pace, phrase pauses, fewer long hesitations",
       "Low-impact polish (th, dark l, exact vowel colour): last or never"
     ],
-    "first_language_coverage_v1": "suggested, not yet confirmed: Spanish, Hindi/Urdu, Mandarin, Arabic, Portuguese (plus one existing profile: Telugu-influenced Indian English)"
+    "first_language_coverage_v1": "suggested, not yet confirmed: Spanish, Hindi/Urdu, Mandarin, Arabic, Portuguese (plus two existing profiles: Telugu-influenced Indian English and Spanish-influenced English)"
   },
   "voice_and_presence": [
     {"claim": "Morning voice", "value": "women's mean pitch fell 210.8 to 195.0 Hz (-15.9 Hz) after night sleep in one study; small studies disagree on the pattern (see 16)", "file": "docs/research/09-voice-pitch-and-presence.md"},
@@ -58,6 +58,18 @@
     {"claim": "Fillers", "value": "each +400 ms of filler duration goes with a performance rating about one point lower out of 10; 68 speakers, r = -0.31, correlation only (Niebuhr 2019)", "file": "docs/research/09-voice-pitch-and-presence.md"},
     {"claim": "Accent bias", "value": "standard-accented job candidates rated more hireable d = 0.47; ease of understanding did not explain it (Spence et al. 2022)", "file": "docs/research/01-accent-intelligibility.md"},
     {"claim": "Red flags", "value": "hoarseness not improving in 3-4 weeks, trouble breathing or swallowing, coughing blood, neck lump, sudden slurred speech: see a clinician (urgent for the last ones)", "file": "docs/research/02-voice-and-speech-therapy.md"}
+  ],
+  "indian_english_and_diaspora": [
+    {"claim": "Stress signalling in Indian English", "value": "stressed syllables get a much smaller loudness boost than in American English; more words are stressed per sentence; stress placement can differ (small lab studies, grade C)", "file": "docs/research/17-indian-english-and-diaspora.md"},
+    {"claim": "Telugu and Hindi speakers", "value": "Hindi and Telugu speakers shared most Indian English sound patterns; native timing did not carry over (Sirsa & Redford 2013); Telugu and Tamil speakers were in the Dravidian group of Wiltshire & Moon 2003", "file": "docs/research/17-indian-english-and-diaspora.md"},
+    {"claim": "Training with Hindi speakers", "value": "4 adult male Hindi speakers: sound and prosody training raised accuracy; listeners heard less accent and easier understanding after the combination; short-term maintenance (Behrman 2014, single-case, grade C)", "file": "docs/research/17-indian-english-and-diaspora.md"},
+    {"claim": "Accent programmes in healthcare", "value": "26 studies, 964 people; 24 of 26 reported some benefit; all studies low quality (1 controlled before-after, 22 case series, 3 case studies) (Gu & Shah 2019)", "file": "docs/research/17-indian-english-and-diaspora.md"},
+    {"claim": "AI accent modification", "value": "202 US listeners rated AI-modified demo voices more accented (beta 1.15), harder to understand (beta -1.11) and less satisfactory (beta 0.93) than originals, all p < .001; small transcription gain for 2 Indian speakers only; Indian speakers still identified about 70% original vs 57% modified (Holliday & Baese-Berk 2026)", "file": "docs/research/17-indian-english-and-diaspora.md"},
+    {"claim": "Familiar accents", "value": "34 Indian listeners, including 6 Telugu speakers: real Indian voices 95% and 93% word accuracy vs 83% for a real US voice (Weber & Bali 2009, grade C)", "file": "docs/research/17-indian-english-and-diaspora.md"},
+    {"claim": "South Asian Englishes for Chinese trainees", "value": "Indian English 55.22% words correct vs Pakistani 58.55% and Nepali 66.67% (Liu & Zeng 2025)", "file": "docs/research/17-indian-english-and-diaspora.md"},
+    {"claim": "Diaspora shift", "value": "second-generation Gujarati Londoners' vowels moved toward Standard Southern British English (Evans et al. 2007, 20 speakers); Leicester East African Indians kept Indian English patterns in generation 1 and moved toward British English in generation 2 (Rathore 2014; Rathore-Nigsch & Schreier 2016); British Punjabis kept selected Indian English features through positive alignment with educated Indian English (Sharma 2014)", "file": "docs/research/17-indian-english-and-diaspora.md"},
+    {"claim": "Indian American English", "value": "No peer-reviewed acoustic study found (gap); no study found for Canada, Australia or the Gulf", "file": "docs/research/17-indian-english-and-diaspora.md"},
+    {"claim": "Happiness with voice", "value": "satisfaction that my voice now matches the voice I want (chosen adaptation), not accepting stigma or pleasing listeners. No direct study found for Indian or diaspora speakers; voice training raised voice self-concept and mental health in 55 vs 33 teachers at 2 years (Nusseck et al. 2021); measure satisfaction separately from listener scores", "file": "docs/research/17-indian-english-and-diaspora.md"}
   ],
   "habits_and_practice": [
     {"claim": "Habit formation", "value": "median 66 days (range 18-254); one missed day did not harm habit formation (Lally et al. 2010)", "file": "docs/research/10-practice-science-and-habits.md"},
@@ -124,8 +136,9 @@
     "takeaway": ["docs/research/00-executive-summary.md", "docs/synthesis.md"],
     "topic_evidence_tables": ["docs/research/01-accent-intelligibility.md", "docs/research/02-voice-and-speech-therapy.md", "docs/research/03-presentation-and-habits.md", "docs/research/04-speech-technology.md", "docs/research/05-ai-providers-and-landscape.md"],
     "focused_guides": ["docs/research/06-evidence-pronunciation-training.md", "docs/research/07-hvpt-and-motor-learning.md", "docs/research/08-comprehensibility-and-l1-features.md", "docs/research/09-voice-pitch-and-presence.md", "docs/research/10-practice-science-and-habits.md", "docs/research/11-assessment-ai-feasibility.md", "docs/research/12-ai-backends-byok.md", "docs/research/13-synthesis-accentio-blueprint.md"],
+    "reviews": ["docs/research/17-indian-english-and-diaspora.md"],
     "reference": ["docs/research/14-glossary.md", "docs/research/15-resources.md", "docs/research/16-dead-ends-and-gaps.md", "docs/research/citation-checks.md", "docs/research/references.bib", "docs/research/key-facts.json"],
-    "plans": ["docs/training-plan.md", "docs/voice-sample-plans.md", "docs/profiles/telugu-influenced-indian-english.md"],
+    "plans": ["docs/training-plan.md", "docs/voice-sample-plans.md", "docs/profiles/telugu-influenced-indian-english.md", "docs/profiles/spanish-influenced-english.md"],
     "project": ["README.md", "ROADMAP.md", "CONTRIBUTING.md", "docs/decisions.md", "LICENSE"]
   }
 }
