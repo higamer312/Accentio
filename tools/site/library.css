@@ -1,0 +1,81 @@
+/* Styles for the document library published on GitHub Pages.
+   Colours follow the practice app (apps/web/src/style.css). */
+:root {
+  color-scheme: light dark;
+  --bg: light-dark(#f3f5f1, #101a17);
+  --card: light-dark(#ffffff, #182521);
+  --ink: light-dark(#14231e, #e9efe9);
+  --soft: light-dark(#53635d, #a3b3ac);
+  --line: light-dark(#c9d2cb, #34453f);
+  --green: light-dark(#0f5c4a, #7fd0b6);
+  --code: light-dark(#e8ede8, #21332d);
+  --amber: #f2b544;
+  font: 1.0625rem/1.6 system-ui, sans-serif;
+}
+* { box-sizing: border-box; }
+html { scroll-padding-top: 1rem; }
+body { margin: 0; background: var(--bg); color: var(--ink); }
+a { color: var(--green); text-underline-offset: .18em; }
+a:hover { text-decoration-thickness: 2px; }
+:focus-visible { outline: 3px solid var(--amber); outline-offset: 2px; }
+.skip { position: absolute; left: -999px; top: 0; background: var(--card); padding: .5rem 1rem; }
+.skip:focus { left: 1rem; top: 1rem; z-index: 10; }
+.top, .layout, .foot { width: min(100% - 2.5rem, 76rem); margin-inline: auto; }
+.top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: .25rem 1.5rem; padding-block: .85rem; border-bottom: 1px solid var(--line); }
+.brand { display: inline-flex; align-items: center; gap: .6rem; font-weight: 700; color: var(--ink); text-decoration: none; font-size: 1.0625rem; }
+.brand .mark { display: inline-flex; align-items: center; gap: 3px; }
+.brand .mark i { width: 5px; height: 11px; border-radius: 3px; background: var(--green); }
+.brand .mark i:nth-child(2) { height: 24px; background: var(--amber); }
+.brand small { font-weight: 500; color: var(--soft); font-size: .9375rem; }
+.top nav { display: flex; flex-wrap: wrap; gap: 1.25rem; font-size: .9375rem; font-weight: 550; }
+.top nav a { color: var(--soft); text-decoration: none; display: inline-flex; align-items: center; min-height: 44px; }
+.top nav a:hover { color: var(--ink); text-decoration: underline; text-underline-offset: .3em; }
+.layout { display: grid; grid-template-columns: 16.5rem minmax(0, 1fr); gap: 2.5rem; padding-block: 1.5rem 4rem; align-items: start; }
+.side { position: sticky; top: 1rem; max-height: calc(100vh - 2rem); overflow-y: auto; font-size: .875rem; line-height: 1.4; border: 1px solid var(--line); border-radius: 14px; background: var(--card); padding: .9rem 1rem; }
+.side h2 { font-size: .72rem; text-transform: uppercase; letter-spacing: .08em; color: var(--soft); margin: 1.1rem 0 .3rem; }
+.side h2:first-child { margin-top: 0; }
+.side ul { list-style: none; margin: 0; padding: 0; }
+.side li { margin: 0; }
+.side a { display: block; padding: .24rem .45rem; margin-inline: -.45rem; border-radius: 7px; color: var(--ink); text-decoration: none; }
+.side a:hover { background: var(--bg); color: var(--green); text-decoration: underline; }
+.side a[aria-current="page"] { background: var(--bg); color: var(--green); font-weight: 600; }
+.prose { max-width: 48rem; min-width: 0; }
+.prose > :first-child { margin-top: 0; }
+.prose h1 { font-size: clamp(1.7rem, 5vw, 2.3rem); line-height: 1.15; letter-spacing: -.02em; margin: 0 0 .9rem; text-wrap: balance; }
+.prose h2 { font-size: 1.35rem; line-height: 1.25; margin: 2.4rem 0 .6rem; padding-top: .9rem; border-top: 1px solid var(--line); }
+.prose h3 { font-size: 1.08rem; margin: 1.7rem 0 .4rem; }
+.prose h4 { font-size: 1rem; margin: 1.3rem 0 .3rem; }
+.prose p, .prose li, .prose td { overflow-wrap: break-word; }
+.prose ul, .prose ol { padding-left: 1.4rem; }
+.prose li { margin: .3rem 0; }
+.prose li > ul, .prose li > ol { margin: .25rem 0; }
+.prose blockquote { margin: 1.2rem 0; padding: .6rem 1rem; border-left: 4px solid var(--green); background: var(--card); border-radius: 0 10px 10px 0; }
+.prose blockquote p { margin: .35rem 0; }
+.prose hr { border: 0; border-top: 1px solid var(--line); margin: 2rem 0; }
+.prose code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: .88em; background: var(--code); padding: .12em .38em; border-radius: 5px; }
+.prose pre { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: .9rem 1rem; overflow-x: auto; line-height: 1.45; }
+.prose pre code { background: none; padding: 0; font-size: .875rem; }
+.table-wrap { overflow-x: auto; margin: 1.1rem 0; border: 1px solid var(--line); border-radius: 12px; background: var(--card); }
+.prose table { border-collapse: collapse; width: 100%; font-size: .9375rem; line-height: 1.45; }
+.prose th, .prose td { text-align: left; vertical-align: top; padding: .55rem .8rem; border-bottom: 1px solid var(--line); }
+.prose th { background: var(--bg); font-weight: 650; }
+.prose tr:last-child td { border-bottom: 0; }
+.prose img { max-width: 100%; height: auto; }
+.docmeta { margin-top: 3rem; padding-top: .9rem; border-top: 1px solid var(--line); color: var(--soft); font-size: .875rem; }
+.lead { font-size: 1.1875rem; color: var(--soft); margin: .4rem 0 1.5rem; }
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: .8rem; margin: 1.5rem 0 2rem; }
+.card { display: block; background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 1rem 1.1rem; text-decoration: none; color: var(--ink); }
+.card:hover { border-color: var(--green); }
+.card strong { display: block; font-size: 1.03rem; margin-bottom: .25rem; color: var(--green); }
+.card span { color: var(--soft); font-size: .9rem; line-height: 1.45; }
+.doclist { list-style: none; padding: 0; margin: .4rem 0 1.5rem; }
+.doclist li { display: flex; flex-wrap: wrap; gap: .25rem .6rem; align-items: baseline; padding: .3rem 0; border-bottom: 1px solid var(--line); }
+.doclist code { font-size: .8rem; color: var(--soft); background: none; padding: 0; }
+.section-title { margin-top: 2rem; }
+.foot { padding-block: 1.5rem 2.5rem; color: var(--soft); font-size: .875rem; border-top: 1px solid var(--line); }
+@media (max-width: 860px) {
+  .layout { grid-template-columns: 1fr; gap: 1.5rem; }
+  .prose { order: 1; }
+  .side { order: 2; position: static; max-height: none; }
+  .top, .layout, .foot { width: min(100% - 1.6rem, 76rem); }
+}

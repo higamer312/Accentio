@@ -41,6 +41,7 @@ export function App() {
         </button>
         {view !== 'practice' && (
           <nav>
+            <a href="./library/">Library</a>
             <button aria-current={view === 'check' ? 'page' : undefined} onClick={() => go('check')}>Listener check</button>
             <button aria-current={view === 'progress' ? 'page' : undefined} onClick={() => go('progress')}>Progress</button>
           </nav>
@@ -53,7 +54,9 @@ export function App() {
             store={store}
             session={session}
             onChange={update}
-            onNext={() => { stopSound(); window.scrollTo(0, 0); return update(advance(session)); }}
+            onNext={() => {
+              stopSound(); window.scrollTo(0, 0); return update(advance(session));
+            }}
             onLeave={() => go('start')}
           />
         )}
