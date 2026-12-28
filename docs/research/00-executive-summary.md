@@ -34,6 +34,11 @@
 - No claim from an abstract-only, secondary or unverified source without a visible label.
 - More in [16 — Dead ends and gaps](16-dead-ends-and-gaps.md).
 
+## Profiles and the Indian English review
+
+- Accent profiles: [Telugu-influenced Indian English](../profiles/telugu-influenced-indian-english.md) and [Spanish-influenced English](../profiles/spanish-influenced-english.md).
+- Indian English across first languages, the Indian diaspora, training outcomes and "happiness with voice" (satisfaction with a chosen adaptation): [17 — Indian-influenced English and the Indian diaspora](17-indian-english-and-diaspora.md).
+
 ## Biggest unknowns
 
 - The best minutes per day: no trial randomises it.

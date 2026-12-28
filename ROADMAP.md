@@ -10,8 +10,8 @@
 - [x] Collect speech-assessment feasibility and the free-tool pipeline.
 - [x] Collect bring-your-own-AI options (Claude, ChatGPT, Antigravity, OpenCode, OpenRouter, keys).
 - [x] Collect existing apps, open-source projects, datasets and licences.
-- [x] Check citations: all 97 DOIs in the topic files resolved on 28 December 2026; key sources checked (see [`docs/research/citation-checks.md`](docs/research/citation-checks.md)).
-- [x] Merge the two research passes into one numbered knowledge base (00–16).
+- [x] Check citations: all 97 DOIs in the topic files resolved on 28 December 2026, and 33 more were checked for the Indian English review; key sources checked (see [`docs/research/citation-checks.md`](docs/research/citation-checks.md)).
+- [x] Merge the two research passes into one numbered knowledge base (00–16); add the Indian English and diaspora review (17) and its dead ends, gaps and citation checks.
 - [x] Add AI entry points: `AGENTS.md`, `CLAUDE.md`, `llms.txt`, `docs/AI_GUIDE.md`, `key-facts.json`.
 - [x] Record dead ends, myths, contradictions and unverified items (`docs/research/16-dead-ends-and-gaps.md`).
 - [x] Add glossary, resources and a decisions log.

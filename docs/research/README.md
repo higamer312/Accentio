@@ -72,7 +72,7 @@ Lower a grade by one step when the studies are inconsistent, have a high risk of
 
 **Labels in focused guides 06–13:** **Strong** = several meta-analyses or large studies agree; **Moderate** = a meta-analysis or several primary studies, with limits; **Early** = one or a few small studies; **Design choice** = not proven, but consistent with the evidence; **Not verified** = unconfirmed.
 
-**Read labels** (used in files 01–05): `[full]` = page text opened (sometimes truncated); `[abs]` = abstract or summary only; `[2nd]` = seen only as summarised by another source. Verify before quoting in the app.
+**Read labels** (used in files 01–05, and `[abs]`/`[2nd]` in review 17): `[full]` = page text opened (sometimes truncated); `[abs]` = abstract or summary only; `[2nd]` = seen only as summarised by another source. Verify before quoting in the app.
 
 ## Citation checks
 
