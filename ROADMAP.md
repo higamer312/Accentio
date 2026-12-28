@@ -1,0 +1,57 @@
+# Accentio roadmap
+
+## Phase 0 — Research (now)
+
+- [x] Collect effect-size evidence on pronunciation training (meta-analyses).
+- [x] Collect evidence on HVPT, motor learning and practice design.
+- [x] Collect feature priorities and first-language error profiles.
+- [x] Collect voice, pitch, charisma and accent-bias evidence.
+- [x] Collect habit and transfer evidence.
+- [x] Collect speech-assessment feasibility and the free-tool pipeline.
+- [x] Collect bring-your-own-AI options (Claude, ChatGPT, Antigravity, OpenCode, OpenRouter, keys).
+- [x] Collect existing apps, open-source projects, datasets and licences.
+- [x] Check citations: all 97 DOIs in the topic files resolved on 28 December 2026; key sources checked (see [`docs/research/citation-checks.md`](docs/research/citation-checks.md)).
+- [x] Merge the two research passes into one numbered knowledge base (00–16).
+- [x] Add AI entry points: `AGENTS.md`, `CLAUDE.md`, `llms.txt`, `docs/AI_GUIDE.md`, `key-facts.json`.
+- [x] Record dead ends, myths, contradictions and unverified items (`docs/research/16-dead-ends-and-gaps.md`).
+- [x] Add glossary, resources and a decisions log.
+- [ ] Pick the first-language coverage for v1 (suggested: Spanish, Hindi/Urdu, Mandarin, Arabic, Portuguese; one profile exists: Telugu-influenced Indian English).
+- [ ] Test the draft [training plan](docs/training-plan.md) by hand and correct it. **(next)**
+- [ ] Write the content spec: phoneme set, minimal pairs, passages, 10-minute session templates.
+- [ ] Decide the licence for content (code is MIT; text and audio need a decision) and confirm the repo licence (MIT vs Apache-2.0).
+- [ ] Confirm the AI architecture order and ask Anthropic about launching `claude -p` from our app.
+
+## Phase 1 — MVP (web app)
+
+- [ ] Daily session player: listening test (HVPT), speaking drill, unscripted prompt.
+- [ ] Recording with local analysis: pitch range, speech rate, pauses, volume.
+- [ ] Phoneme-level scoring from the free pipeline (forced alignment + GOP-style scoring).
+- [ ] "First session" voice check: pick 2 priority targets from the learner's L1 prior and the sample.
+- [ ] AI coach chat with a provider adapter: OpenRouter, OpenAI-compatible key, and CLI bridges. Skill or MCP server for the user's own tools.
+- [ ] Local-first storage; no account required for solo use.
+- [ ] Honest progress report: comprehensibility targets, not an "accent score".
+
+## Phase 2 — Better coaching
+
+- [ ] Spaced-review scheduler (spacing 1–3 days, expanding intervals).
+- [ ] Adaptive difficulty staircase around 75–85% accuracy; mastery at ≥90% twice.
+- [ ] Weekly recording comparison and 4 / 8 / 12-week re-tests.
+- [ ] Habit tools: if-then plan builder, forgiving streak, fading reminders.
+- [ ] Presentation mode: pacing, fillers, pitch variation, stress on key words.
+- [ ] Text-to-speech model voices for shadowing (many voices, varied contexts; check voice licences).
+
+## Phase 3 — Open source and community
+
+- [ ] Public release of prompt library and session content.
+- [ ] Content contribution guide and review checklist.
+- [ ] Community recordings only with clear consent.
+
+## Open questions
+
+See [docs/decisions.md](docs/decisions.md) for the full list, and [docs/research/13-synthesis-accentio-blueprint.md](docs/research/13-synthesis-accentio-blueprint.md) section 9.
+
+1. Which languages do we support first? (English is assumed as the target for now.)
+2. Local-only analysis, or a hosted API option?
+3. How much of the "desirability" goal (voice, presence) belongs in the core product vs a separate mode?
+4. Which speech API, if any, do we recommend as an optional upgrade?
+5. Which AI route comes first: Skill + MCP server, provider adapter, or both?

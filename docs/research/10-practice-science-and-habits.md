@@ -66,7 +66,7 @@ Transfer happens, but only under conditions:
 ## 6. Assessment and choosing targets
 
 - **Self-assessment is weak.** Dlaska & Krekeler (2008): 46 learners, 1,862 judgements. Learners identified only about **half** of the sounds raters judged inaccurate (they were stricter overall: 86% vs 91% rated accurate).
-- **ASR feedback works when explicit.** Ngo et al. (2024): g = 69 overall, explicit correction 0.86, indirect 0.50; 5–8 weeks strongest; peer practice larger than solo; adults/intermediate learners benefit most.
+- **ASR feedback works when explicit.** Ngo et al. (2024): g = 0.69 overall, explicit correction 0.86, indirect 0.50; 5–8 weeks strongest; peer practice larger than solo; adults/intermediate learners benefit most.
 - **ASR + peers > ASR alone**: Evers & Chen (2021), 92 adults, 12 weeks, best gains with ASR + peer correction; Dai & Wu (2023), 84 students, peer and peer+ASR groups beat ASR alone.
 - **Which targets first:** pick 1–2 things that (a) actually cause misunderstanding, (b) carry high functional load, (c) are frequent in the user's life, and (d) can be practised with feedback. Start with **word stress/rhythm and high-impact sounds**.
 

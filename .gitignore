@@ -1,10 +1,20 @@
-.DS_Store
-.env
-.env.*
-!.env.example
+# Dependencies
 node_modules/
-__pycache__/
 .venv/
+__pycache__/
+*.pyc
+
+# Build output
+dist/
+build/
+.next/
+out/
+
+# Local data (voice recordings, models, caches)
+data/
+recordings/
+models/
+.cache/
 
 # Voice recordings are personal data
 *.wav
@@ -16,3 +26,13 @@ __pycache__/
 
 # Do not redistribute papers
 *.pdf
+
+# Environment and secrets
+.env
+.env.*
+!.env.example
+
+# Editors and OS
+.DS_Store
+.idea/
+.vscode/
