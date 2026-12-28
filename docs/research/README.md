@@ -29,6 +29,8 @@ They are related but not the same. Always record which one a study measured.
 | **C** | A small, uncontrolled or indirect study, for example from another population |
 | **D** | Expert opinion, common practice or a plausible mechanism only |
 
+See [citation checks](citation-checks.md) for the sources the main conclusions rest on.
+
 Lower a grade by one step when the studies are inconsistent, have a high risk of bias, or measured a different outcome from the one claimed.
 
 ## Citation checks
