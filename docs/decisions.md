@@ -25,6 +25,7 @@ Short records of decisions that shape Accentio. **Decided** means we act on it. 
 | D19 | Default branch on GitHub: `main` | Decided | Set on 28 December 2026. Earlier default was `claude/project-thread-ua5ml7` |
 | D20 | Do not delete dead ends; keep `docs/research/16-dead-ends-and-gaps.md` | Decided | Stops repeated searches and stops myths returning |
 | D21 | AI agent entry points: `AGENTS.md`, `CLAUDE.md` (imports it), `llms.txt`, `docs/AI_GUIDE.md` | Decided | The user asked for maximum AI understandability |
+| D22 | Build order: practice website, measurements, AI coach (Skill + MCP, then keys), sound flags, open release | **Proposed**, waiting for approval | See the [app design](superpowers/specs/2026-12-28-accentio-app-design.md). Would settle D7 and D15, and choose defaults for D13, D14 and D16 |
 
 ## How to add a decision
 

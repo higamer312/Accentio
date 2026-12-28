@@ -34,6 +34,7 @@ This folder holds what we know about accent, speech, voice, practice and AI. The
 | [training-plan.md](training-plan.md) | 8-week, 12-minute daily plan that works without an app |
 | [voice-sample-plans.md](voice-sample-plans.md) | What a plan from voice samples can and cannot do |
 | [profiles/telugu-influenced-indian-english.md](profiles/telugu-influenced-indian-english.md) | First accent profile |
+| [App design](superpowers/specs/2026-12-28-accentio-app-design.md) and [phase 1 plan](superpowers/plans/2026-12-28-practice-website.md) | Proposed, not yet approved |
 | [AI_GUIDE.md](AI_GUIDE.md) | Detailed onboarding and working rules for AI assistants |
 | [decisions.md](decisions.md) | Decisions made and decisions still open |
 
