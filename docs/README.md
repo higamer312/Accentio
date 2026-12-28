@@ -2,6 +2,8 @@
 
 This folder holds what we know about accent, speech, voice, practice and AI. The practice website built from it is in `apps/web`. Everything here is written so that a person can read it and an AI assistant can use it as context.
 
+**Read it online:** every Markdown file in this folder is also a web page in the [Accentio Library](https://higamer312.github.io/Accentio/library/). The Publish workflow rebuilds it on each push to `main`.
+
 ## Reading paths
 
 | If you want to… | Read in this order |

@@ -6,6 +6,8 @@
 
 ## Try it
 
+**Online:** the published site is [higamer312.github.io/Accentio](https://higamer312.github.io/Accentio/). The [document library](https://higamer312.github.io/Accentio/library/) on the same site has every research file, plan and profile as a web page.
+
 You need [Node.js](https://nodejs.org) 22 or later.
 
 ```
@@ -17,7 +19,7 @@ Open the address it prints. One session takes 12 or 16 minutes: listen, say it, 
 
 **Your data stays in your browser.** There is no account, server or tracking. Recordings leave your device only when you share them yourself. Use "Save a copy" on the Progress page to keep a backup.
 
-To run the checks: `npm test`, `npm run typecheck` and `npm run e2e` (first time: `npx playwright install chromium`).
+To run the checks: `npm test`, `npm run typecheck` and `npm run e2e` (first time: `npx playwright install chromium`). `npm run build` builds the practice app and then the document library (from `tools/site`) into `apps/web/dist`.
 
 ## Why Accentio
 
@@ -103,6 +105,7 @@ apps/web/            the practice website (React, Vite)
 packages/core/       session, listening and scoring rules, with tests
 packages/content/    word pairs, sentences, prompts, listening clips
 tools/voices/        makes the listening clips
+tools/site/          builds the document library for GitHub Pages
 docs/
   README.md  AI_GUIDE.md  decisions.md  synthesis.md  training-plan.md  voice-sample-plans.md
   profiles/  telugu-influenced-indian-english.md  spanish-influenced-english.md

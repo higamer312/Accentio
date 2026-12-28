@@ -1,4 +1,5 @@
-# Puts the site online. Turn it on once: Settings > Pages > Source: GitHub Actions.
+# Puts the site online: the practice app and the document library (from tools/site).
+# Pages is on with Source: GitHub Actions (Settings > Pages).
 name: Publish
 on:
   push:
