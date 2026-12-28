@@ -34,7 +34,7 @@ More key sources, by topic:
 
 - **Perception and production:** Uchihara, Karas & Thomson (2024) https://doi.org/10.1017/S0142716424000195 · Maas et al. (2008) https://doi.org/10.1044/1058-0360(2008/025)
 - **Outcomes and features:** Chau & Huensch (2025) https://doi.org/10.1017/S0272263125000014 · Zielinski (2008) https://doi.org/10.1016/j.system.2007.11.004 · Hahn (2004) https://doi.org/10.2307/3588378 · Munro & Derwing (2006) https://doi.org/10.1016/j.system.2006.09.004
-- **Bias:** Spence et al. (2022) https://doi.org/10.1177/01461672221130595 · Dragojevic & Giles (2016) https://doi.org/10.1111/hcre.12079 · Lev-Ari & Keysar (2010) https://doi.org/10.1016/j.jesp.2010.05.011
+- **Bias:** Spence et al. (2022) https://doi.org/10.1177/01461672221130595 · Dragojevic & Giles (2016) https://doi.org/10.1111/hcre.12079 · Lev-Ari & Keysar (2010) https://doi.org/10.1016/j.jesp.2010.05.025
 - **Presence:** Niebuhr (2018) https://www.isca-archive.org/speechprosody_2018/niebuhr18_speechprosody.pdf · Niebuhr (2019) https://www.isca-archive.org/interspeech_2019/niebuhr19c_interspeech.pdf
 - **Scoring:** speechocean762 (Zhang et al. 2021) https://arxiv.org/abs/2104.01378 · GOPT (Gong et al. 2022) https://arxiv.org/abs/2205.03432
 

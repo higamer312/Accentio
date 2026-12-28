@@ -22,7 +22,7 @@
 
 - **Total hours.** Classroom median is about **4.25 hours** (Lee et al., 2015). HVPT perception training averages **294 minutes total** (range 60–1,125 min), **8.9 sessions**, **36 minutes/session** (Uchihara, Karas & Thomson, 2025). Gains rise with time up to about **400 minutes (6.7 hours)** and then flatten. This plateau is specific to simple perception accuracy.
 - **Spacing beats cramming.** Saito & Chen (2026): 53 Mandarin learners, six **10-minute** sessions of /ɛ/–/æ/ perception training (about 1 hour total). Massed (all in one day) **d = 0.55**; expanding spacing (0–1–2–4–8 days) **d = 1.00**; equal spacing (every 3 days) **d = 1.14**. After 7 days, massed fell to **d = 0.26** (not significant); spaced stayed high (1.21 and 0.99).
-- **Weeks.** Effective programmes usually run **3–18 weeks** (for example Derwing, Munro & Wiebe 1998: 12 weeks; Gordon & Darcy 2016: 3 weeks, 9 × 25 min; Saito & Lyster 2012: 4 hours over 2 weeks; Zhang & Yuan 2020: 18 weeks). ASR studies: 1–4 weeks gave almost nothing (0.07), 5–8 weeks gave the most (1.01).
+- **Weeks.** Effective programmes usually run **3–18 weeks** (for example Derwing, Munro & Wiebe 1998: 12 weeks; Gordon & Darcy 2016: 3 weeks, 9 × 25 min; Saito & Lyster 2012: 4 hours over 2 weeks; Zhang & Yuan 2020: 18 weeks). ASR studies: 1–4 weeks gave almost nothing (0.07, but from only 3 effect sizes), 5–8 weeks gave the most (1.01).
 - **Practice outside class works.** Martin (2020): 122 German learners, homework units of about **10 minutes**, about **30 minutes/week for 10 weeks**. Homework matched in-class training on several measures and beat the control. So short daily home practice is enough to move the needle.
 
 ### What is not known

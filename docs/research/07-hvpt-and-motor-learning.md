@@ -40,7 +40,7 @@ Maas et al. (2008) is the standard framework for speech motor learning. It warns
 | **Large amount of practice** | More practice helps learning; no clear optimum dose. | 40–60 speaking trials per session. |
 | **Variable practice** | Limited but supportive: practising across contexts helps transfer to new words. | Same target in many words and phrases across the week. |
 | **Random vs blocked** | Production: random or blocked-then-random beat blocked at 1-week retention (tongue-twister study). Perception: **blocked** beat interleaved in one study. | Randomise **speaking** targets; keep **listening** contrasts in blocks. |
-| **Feedback frequency** | Mixed. 50% feedback frequency led to the best duration refinement in one study (Lowe & Buchwald, 2017). Easier tasks may suit lower frequency (~33%), hard tasks 100%. | Start with frequent feedback; fade to ~50% "right/wrong" only. |
+| **Feedback frequency** | Mixed. In 32 adults, accuracy improved on every schedule (100, 50, 20 and 0%). The 50% group only shortened its word durations the most (Lowe & Buchwald, 2017, abstract only), so do not treat 50% as proven. Easier tasks may suit lower frequency (~33%), hard tasks 100%. | Start with frequent feedback; fade to ~50% "right/wrong" only. |
 | **Focus of attention** | Internal (mouth placement) focus slowed speech and made it less consistent; an external acoustic focus was better. | Cue the **sound result**: "make the vowel longer", "hold the end". Not "put your tongue here". |
 | **Massed vs distributed** | Mixed in disorder therapy; short frequent sessions have pilot support (10 min × 4/week for 8 weeks improved /r/ at syllable level). | Short daily sessions; one longer weekly review. |
 
@@ -80,7 +80,8 @@ Maas et al. (2008) is the standard framework for speech motor learning. It warns
 - Logan, J. S., Lively, S. E., & Pisoni, D. B. (1991). *JASA, 89*(2), 874–886. https://doi.org/10.1121/1.1894649
 - Lively, S. E., Logan, J. S., & Pisoni, D. B. (1993). *JASA, 94*(3), 1242–1255. https://doi.org/10.1121/1.408177
 - Bradlow, A. R., et al. (1997). *JASA, 101*(4), 2290–2310. https://doi.org/10.1121/1.418276
-- Thomson, R. I. (2011). *Language Learning, 61*(2), 602–628. https://doi.org/10.1111/j.1467-9922.2012.00724.x
+- Thomson, R. I. (2011). *CALICO Journal, 28*(3), 744–765.
+- Thomson, R. I. (2012). *Language Learning, 62*(4), 1231–1258. https://doi.org/10.1111/j.1467-9922.2012.00724.x
 - Uchihara, T., Karas, M., & Thomson, R. I. (2024). *Applied Psycholinguistics, 45*(4), 591–623. https://doi.org/10.1017/S0142716424000195
 - Uchihara, T., Karas, M., & Thomson, R. I. (2025). *SSLA, 47*(3), 794–827. https://doi.org/10.1017/S0272263125100879
 - Maas, E., et al. (2008). *American Journal of Speech-Language Pathology, 17*(3), 277–298. https://doi.org/10.1044/1058-0360(2008/025)

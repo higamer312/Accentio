@@ -46,8 +46,8 @@ Full set, with JSON: [key-facts.json](research/key-facts.json). If this table an
 | Spaced vs massed | massed 0.55, expanding 1.00, equal 1.14; at 7 days massed 0.26 | Saito & Chen 2026 |
 | ASR feedback | g = 0.69; explicit 0.86 vs indirect 0.50; 1–4 weeks 0.07, 5–8 weeks 1.01 | Ngo et al. 2024 |
 | High functional load errors | r ≈ −0.56 to −0.62 with comprehensibility | Suzukida & Saito 2021 |
-| Pitch variation and charisma | F0 SD r = 0.64; 80% pitch range r = 0.69 | Niebuhr 2018 |
-| Fillers | +400 ms each ≈ −1 rating point | Niebuhr 2019 |
+| Pitch variation and charisma | F0 SD r = 0.64; 80% pitch range r = 0.69; only 12 speakers, exploratory | Niebuhr 2018 |
+| Fillers | +400 ms each ≈ −1 point out of 10 (correlation, r = −0.31) | Niebuhr 2019 |
 | Habit formation | median 66 days (18–254) | Lally et al. 2010 |
 | If-then plans / monitoring | d = 0.65 / d = 0.40 | Gollwitzer & Sheeran 2006; Harkin et al. 2016 |
 | Morning voice | women −15.9 Hz after sleep in one study (conflicting small studies) | file 09; file 16 |

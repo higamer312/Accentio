@@ -29,6 +29,8 @@ These are the sources that the main conclusions rest on, checked separately from
 
 All 97 distinct DOIs linked from the topic files were looked up on 28 December 2026. Each one resolved, its title matched the paper it was cited for, and none was marked as retracted. This does not confirm that each paper says what the topic file reports. Links without a DOI were not checked in bulk.
 
+A second check on 28 December 2026 covered the 35 DOIs that files 06–16 and `references.bib` added. All resolved and none was marked as retracted. One led to the wrong paper (Lev-Ari & Keysar 2010, now corrected) and one was paired with the wrong year, volume and pages (Thomson 2012, now corrected). [Niebuhr 2018](https://www.isca-archive.org/speechprosody_2018/niebuhr18_speechprosody.pdf) was opened: its charisma correlations come from 12 speakers, not 51.
+
 ## Resolved but not yet read
 
 The identifiers for these match the intended papers, but their findings were not separately confirmed in this check: [Munro & Derwing 1995](https://doi.org/10.1111/j.1467-1770.1995.tb00963.x), [Derwing, Munro & Wiebe 1998](https://doi.org/10.1111/0023-8333.00047), [Hahn 2004](https://doi.org/10.2307/3588378), [Lee, Jang & Plonsky 2014](https://doi.org/10.1093/applin/amu040), [Lev-Ari & Keysar 2010](https://doi.org/10.1016/j.jesp.2010.05.025), [Bradlow & Bent 2008](https://doi.org/10.1016/j.cognition.2007.04.005), [Koenecke et al. 2020](https://doi.org/10.1073/pnas.1915768117), [Lally et al. 2009](https://doi.org/10.1002/ejsp.674), [Cepeda et al. 2006](https://doi.org/10.1037/0033-2909.132.3.354).

@@ -20,7 +20,7 @@
 
 - "Your voice is deeper in the morning because of overnight fluid shifts and vocal-fold relaxation. Warm up gently for 2–3 minutes before recording."
 - "Drink water across the day. It lowers the effort to speak. It will not magically deepen your voice."
-- "If your voice is hoarse for more than two weeks, see a doctor or a speech-language pathologist." (Safety note.)
+- "If your voice is hoarse for more than three weeks, see a doctor or a speech-language pathologist." (Safety note.)
 
 ## 2. Can pitch and resonance be trained?
 
@@ -43,9 +43,9 @@
 | **Pitch (women)** | Raising pitch increased attractiveness ratings at every starting pitch in one study (attractiveness is culture- and context-dependent). |
 | **Resonance** | Low formant spacing (a larger-sounding vocal tract), high intensity and low pitch predicted men's attractiveness. Women preferred lower male pitch more when the vocal tract sounded large. |
 | **Intonation** | In one study, pleasantness depended "mainly on intonation": formants explained 28.4% of voice-rating variance, intonation 17.1%, pitch 12.1%. |
-| **Charisma: pitch variation** | Pitch standard deviation **r = 0.64** (p = .031) and the 80% pitch range **r = 0.69** (p = .013) correlated with charisma ratings (51 speakers, 98 listeners). Mean pitch correlated weakly (r ≈ 0.25–0.35). |
+| **Charisma: pitch variation** | Pitch standard deviation **r = 0.64** (p = .031) and the 80% pitch range **r = 0.69** (p = .013) correlated with charisma ratings (**only 12 speakers**, 98 listeners; an exploratory study that counted p ≤ 0.1 as significant, so treat as **Early**). Mean pitch correlated weakly (r ≈ 0.25–0.35). |
 | **Charisma: rate and loudness** | Faster rate, louder voice and louder **variation** (not just level) correlated positively with charisma. |
-| **Fillers ("um")** | Listeners overestimate filler counts. Longer fillers cost more: each **+400 ms** lowered the performance rating by about one scale point. Short (250–350 ms), nasal fillers are underestimated. |
+| **Fillers ("um")** | Listeners overestimate filler counts. Longer fillers cost more: each **+400 ms** went with a performance rating about one point lower on a 10-point scale (68 speakers, 16 raters, r = −0.31; a correlation, not a tested change). Short (250–350 ms), nasal fillers are underestimated. |
 | **Vocal fry / breathiness** | Socially penalised in some contexts for women; context-dependent. |
 
 **What this means for Accentio.** The "presence" mode should drill: **pitch range** (not just "deeper"), **loudness variation on key words**, **steady pace**, **pausing at commas/clause ends**, and **shortening hesitations**. These are measurable and trainable with simple pitch and intensity curves.
@@ -53,7 +53,7 @@
 ## 4. Accent bias and the ethics of "improving an accent"
 
 - **Matched-guise (Lambert et al., 1960):** the same bilingual speakers were rated more favourably (taller, better-looking, more intelligent, more dependable) when speaking English than French. Listeners judge accent as much as they judge the person.
-- **Credibility (Lev-Ari & Keysar, 2010):** native speakers rated statements truer when spoken with a native accent (7.59 cm on a 14-cm scale) than a mild (6.95) or heavy (6.84) accent. When warned that the topic was accent difficulty, listeners corrected for **mild but not heavy** accents.
+- **Credibility (Lev-Ari & Keysar, 2010):** native speakers rated statements truer when spoken with a native accent (7.59 cm on a 14-cm scale) than a mild (6.95) or heavy (6.84) accent. When warned that the topic was accent difficulty, listeners corrected for **mild but not heavy** accents. This credibility effect **did not replicate** in an Italian study (see [16](16-dead-ends-and-gaps.md)), so do not quote it as settled.
 - **Processing fluency (Dragojevic & Giles, 2016):** adding noise made speech harder to process, which produced more negative attitudes toward Punjabi-accented speech (42(3), 396–420). Hard-to-process speech is judged more negatively.
 - **Belonging (Gluszek & Dovidio, 2010):** non-native accents predicted lower sense of belonging in the US, through communication problems.
 - **Does softening an accent help?** Training changes **comprehensibility** (d = 0.61) twice as much as **accentedness** (d = 0.28). Four hours of segmental training raised comprehensibility (d = 0.96) with no accent reduction. Levis (2018): "accent reduction" programmes "typically sell false hope"; accent change does not by itself remove discrimination.
@@ -65,17 +65,17 @@
 - A **Voice & Presence** mode with honest, evidence-based coaching on: pitch range, loudness variation, pace, filler shortening, pausing, and pre-recording warm-up.
 - A **"why does my voice change?"** explainer drawn from section 1, so users stop chasing myths.
 - Clear language about accent: "You are adding tools to your speech", "Your accent is part of your identity. Clarity is a skill."
-- Safety: hoarseness over 2 weeks -> see a clinician. Never suggest surgery or supplements.
+- Safety: hoarseness that does not clear within 3–4 weeks -> see a clinician. Never suggest surgery or supplements.
 
 ## Key papers
 
 - Feinberg, D. R., Jones, B. C., Little, A. C., Burt, D. M., & Perrett, D. I. (2005). *Animal Behaviour, 69*(3), 561–568. https://doi.org/10.1016/j.anbehav.2004.06.012
 - Saxton, T. K., et al. (2015). *Behavioral Ecology, 27*(2), 512–517. https://academic.oup.com/beheco/article/27/2/512/2196612
-- Bruckert, L., et al. (2006). *Psychological Science*. https://pmc.ncbi.nlm.nih.gov/articles/PMC1560007/
+- Bruckert, L., et al. (2006). *Proceedings of the Royal Society B*. https://pmc.ncbi.nlm.nih.gov/articles/PMC1560007/
 - Niebuhr, O. (2018). *Speech Prosody 2018*. https://www.isca-archive.org/speechprosody_2018/niebuhr18_speechprosody.pdf
 - Rosenberg, A., & Hirschberg, J. (2005). *Interspeech 2005*. https://www.isca-archive.org/interspeech_2005/rosenberg05_interspeech.pdf
 - Niebuhr, O. (2019). *Interspeech 2019*. https://www.isca-archive.org/interspeech_2019/niebuhr19c_interspeech.pdf
-- Solomon, N. P., et al. (2002). *JSLHR*. https://pubs.asha.org/doi/10.1044/1092-4388(2002/021)
-- Lev-Ari, S., & Keysar, B. (2010). *Journal of Experimental Social Psychology, 46*(6), 1093–1096. https://doi.org/10.1016/j.jesp.2010.05.011
+- Verdolini, K., et al. (2002). *JSLHR, 45*(2), 268–281. https://pubs.asha.org/doi/10.1044/1092-4388%282002/021%29
+- Lev-Ari, S., & Keysar, B. (2010). *Journal of Experimental Social Psychology, 46*(6), 1093–1096. https://doi.org/10.1016/j.jesp.2010.05.025
 - Dragojevic, M., & Giles, H. (2016). *Human Communication Research, 42*(3), 396–420. https://doi.org/10.1111/hcre.12079
 - Levis, J. (2018). *Intelligibility, Oral Communication, and the Teaching of Pronunciation*. CUP. https://doi.org/10.1017/9781108241564

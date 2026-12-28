@@ -26,7 +26,7 @@ Why this goal:
 4. **Multi-voice listening training** (HVPT): g = 0.67 vs control on perception; about +10% on trained sounds in speaking.
 5. **Unscripted transfer practice** in every session. Only the prosodic group improved unscripted narratives (Derwing et al. 1998).
 6. **Spacing over cramming.** Six 10-minute sessions over days beat one massed hour (Saito & Chen 2026).
-7. **Pitch variation and filler shortening** for presence (F0-SD r = 0.64 with charisma; +400 ms fillers cost about 1 rating point).
+7. **Pitch variation and filler shortening** for presence (F0-SD r = 0.64 with charisma ratings, but only 12 speakers; +400 ms fillers go with about 1 point less out of 10, a correlation).
 8. **Vowel length contrasts** (/ɪ/–/iː/, /æ/–/e/) in stressed syllables.
 9. **Low-impact polish** ("th", dark /l/, exact vowel colour): last, optional.
 
@@ -126,7 +126,7 @@ Deep/hoarse days come mostly from:
 
 | Target | Measure | Evidence |
 |---|---|---|
-| Pitch variation | F0 standard deviation, 80% pitch range | r = 0.64 / 0.69 with charisma ratings |
+| Pitch variation | F0 standard deviation, 80% pitch range | r = 0.64 / 0.69 with charisma ratings (12 speakers, exploratory) |
 | Loudness variation on key words | intensity range across sentence | better predictor than average loudness |
 | Pace | syllables per second; steady within phrases | faster rate correlated with charisma, but clarity needs phrase pauses |
 | Fillers | filler rate per minute; mean filler duration | +400 ms per filler ≈ 1 scale point lower |
