@@ -54,8 +54,8 @@
     {"claim": "Dehydration", "value": "raises phonation threshold pressure by about 23%", "file": "docs/research/09-voice-pitch-and-presence.md"},
     {"claim": "Caffeine and posture", "value": "no measured vocal effect from caffeine; no significant voice-range difference sitting vs standing", "file": "docs/research/09-voice-pitch-and-presence.md"},
     {"claim": "Voice training", "value": "feminising voice therapy raised mean pitch +5.4 semitones and F2 +114 Hz; gains fade about 1.5 semitones in a year without upkeep", "file": "docs/research/09-voice-pitch-and-presence.md"},
-    {"claim": "Charisma and pitch variation", "value": "F0 SD r = 0.64; 80% pitch range r = 0.69 (51 speakers, 98 listeners)", "file": "docs/research/09-voice-pitch-and-presence.md"},
-    {"claim": "Fillers", "value": "each +400 ms filler duration lowers performance rating by about one scale point", "file": "docs/research/09-voice-pitch-and-presence.md"},
+    {"claim": "Charisma and pitch variation", "value": "F0 SD r = 0.64; 80% pitch range r = 0.69 (only 12 speakers, 98 listeners; exploratory, Niebuhr 2018)", "file": "docs/research/09-voice-pitch-and-presence.md"},
+    {"claim": "Fillers", "value": "each +400 ms of filler duration goes with a performance rating about one point lower out of 10; 68 speakers, r = -0.31, correlation only (Niebuhr 2019)", "file": "docs/research/09-voice-pitch-and-presence.md"},
     {"claim": "Accent bias", "value": "standard-accented job candidates rated more hireable d = 0.47; ease of understanding did not explain it (Spence et al. 2022)", "file": "docs/research/01-accent-intelligibility.md"},
     {"claim": "Red flags", "value": "hoarseness not improving in 3-4 weeks, trouble breathing or swallowing, coughing blood, neck lump, sudden slurred speech: see a clinician (urgent for the last ones)", "file": "docs/research/02-voice-and-speech-therapy.md"}
   ],

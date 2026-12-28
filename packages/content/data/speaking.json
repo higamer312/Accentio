@@ -1,0 +1,184 @@
+{
+ "stressWords": [
+  {
+   "word": "photograph",
+   "syllables": [
+    "pho",
+    "to",
+    "graph"
+   ],
+   "strong": 0
+  },
+  {
+   "word": "photographer",
+   "syllables": [
+    "pho",
+    "tog",
+    "ra",
+    "pher"
+   ],
+   "strong": 1
+  },
+  {
+   "word": "photographic",
+   "syllables": [
+    "pho",
+    "to",
+    "graph",
+    "ic"
+   ],
+   "strong": 2
+  },
+  {
+   "word": "economy",
+   "syllables": [
+    "e",
+    "con",
+    "o",
+    "my"
+   ],
+   "strong": 1
+  },
+  {
+   "word": "economics",
+   "syllables": [
+    "ec",
+    "o",
+    "nom",
+    "ics"
+   ],
+   "strong": 2
+  },
+  {
+   "word": "politics",
+   "syllables": [
+    "pol",
+    "i",
+    "tics"
+   ],
+   "strong": 0
+  },
+  {
+   "word": "political",
+   "syllables": [
+    "po",
+    "lit",
+    "i",
+    "cal"
+   ],
+   "strong": 1
+  },
+  {
+   "word": "interesting",
+   "syllables": [
+    "in",
+    "ter",
+    "est",
+    "ing"
+   ],
+   "strong": 0
+  },
+  {
+   "word": "develop",
+   "syllables": [
+    "de",
+    "vel",
+    "op"
+   ],
+   "strong": 1
+  },
+  {
+   "word": "comfortable",
+   "syllables": [
+    "com",
+    "fort",
+    "a",
+    "ble"
+   ],
+   "strong": 0
+  },
+  {
+   "word": "presentation",
+   "syllables": [
+    "pre",
+    "sen",
+    "ta",
+    "tion"
+   ],
+   "strong": 2
+  },
+  {
+   "word": "necessary",
+   "syllables": [
+    "nec",
+    "es",
+    "sar",
+    "y"
+   ],
+   "strong": 0
+  },
+  {
+   "word": "hotel",
+   "syllables": [
+    "ho",
+    "tel"
+   ],
+   "strong": 1
+  },
+  {
+   "word": "calendar",
+   "syllables": [
+    "cal",
+    "en",
+    "dar"
+   ],
+   "strong": 0
+  },
+  {
+   "word": "committee",
+   "syllables": [
+    "com",
+    "mit",
+    "tee"
+   ],
+   "strong": 1
+  },
+  {
+   "word": "understand",
+   "syllables": [
+    "un",
+    "der",
+    "stand"
+   ],
+   "strong": 2
+  }
+ ],
+ "keyWordSentences": [
+  "We moved the meeting to Friday.",
+  "I sent her the final version.",
+  "They wanted three tickets for tonight.",
+  "My brother works in the city.",
+  "You left your phone on the table.",
+  "She asked for a different room.",
+  "The class starts at nine tomorrow.",
+  "He never said the test was easy."
+ ],
+ "prompts": [
+  "Describe what you did yesterday evening.",
+  "Explain something you are learning right now.",
+  "Talk about a place you would like to visit, and why.",
+  "Explain how to cook a meal you like.",
+  "Describe a person who has helped you.",
+  "Talk about something you changed your mind about.",
+  "Explain your favourite game or show to someone new to it.",
+  "Describe your usual morning.",
+  "Talk about a problem you solved recently.",
+  "Explain what you would do with a free week.",
+  "Describe a room you know well.",
+  "Talk about advice you would give a new student."
+ ],
+ "stressSource": "https://doi.org/10.3389/fcomm.2021.628780",
+ "stressGrade": "B",
+ "useSource": "https://doi.org/10.1111/0023-8333.00047",
+ "useGrade": "C"
+}
