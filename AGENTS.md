@@ -51,6 +51,7 @@ Machine-readable facts: [docs/research/key-facts.json](docs/research/key-facts.j
 | `docs/research/key-facts.json` | Machine-readable facts |
 | `docs/research/references.bib` | BibTeX |
 | `apps/web`, `packages/`, `tools/voices` | Practice website, its rules and content, clip maker |
+| `tools/site` | Builds the document library (Markdown to HTML) published on GitHub Pages |
 | `ROADMAP.md` | Phases and open questions |
 | `CONTRIBUTING.md` | How people can help |
 | `.github/ISSUE_TEMPLATE/add-a-study.yml` | "Add a study" issue form |
@@ -94,6 +95,7 @@ Machine-readable facts: [docs/research/key-facts.json](docs/research/key-facts.j
 
 - First research pass is complete. 97 DOIs in the topic files were resolved, and 33 more were checked for the Indian English review ([file 17](docs/research/17-indian-english-and-diaspora.md)). Key sources were checked; plans, two accent profiles and the Indian English and diaspora review were drafted.
 - The practice website (phase 1) is in `apps/web`, with its rules in `packages/core` and its words and clips in `packages/content`. Run `npm test`, `npm run typecheck` and `npm run e2e` before you commit code.
+- The site is online: <https://higamer312.github.io/Accentio/> (practice app) and <https://higamer312.github.io/Accentio/library/> (document library: every Markdown file as a web page). `npm run build` builds both.
 - The computer voices have not had their [ear check](tools/voices/README.md#ear-check) yet.
 - Open decisions: v1 first languages; HVPT voice bank; app stack; licence (MIT vs Apache-2.0); AI architecture order; how much Presence/Voice is in v1; content licence. See [docs/decisions.md](docs/decisions.md).
 - Likely next steps: confirm v1 languages, write the content spec, try the training plan by hand, then build the MVP.
