@@ -63,6 +63,8 @@ Accentio aims at **intelligibility and comprehensibility first**. It treats soun
 | [Evidence synthesis](docs/synthesis.md) | Graded conclusions (A–D) |
 | [Draft daily training plan](docs/training-plan.md) | 12 minutes a day for 8 weeks; works without an app |
 | [Profile: Telugu-influenced Indian English](docs/profiles/telugu-influenced-indian-english.md) | The first accent profile |
+| [Profile: Spanish-influenced English](docs/profiles/spanish-influenced-english.md) | The second accent profile |
+| [Indian English and the Indian diaspora](docs/research/17-indian-english-and-diaspora.md) | Features, diaspora studies, training outcomes, multi-part improvement menu |
 | [Plans from voice samples](docs/voice-sample-plans.md) | What a recording can and cannot tell you |
 | [Research base](docs/research/README.md) | All research files, evidence grades, citation checks |
 | [Product blueprint](docs/research/13-synthesis-accentio-blueprint.md) | Daily session, 6-week plan, habits, architecture |
@@ -103,8 +105,8 @@ packages/content/    word pairs, sentences, prompts, listening clips
 tools/voices/        makes the listening clips
 docs/
   README.md  AI_GUIDE.md  decisions.md  synthesis.md  training-plan.md  voice-sample-plans.md
-  profiles/telugu-influenced-indian-english.md
-  research/  00 executive summary, 01–16 research files, citation-checks.md,
+  profiles/  telugu-influenced-indian-english.md  spanish-influenced-english.md
+  research/  00 executive summary, 01–17 research files, citation-checks.md,
              key-facts.json, references.bib
 .github/  issue form, tests, publishing
 ```

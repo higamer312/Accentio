@@ -15,7 +15,8 @@
 - [x] Add AI entry points: `AGENTS.md`, `CLAUDE.md`, `llms.txt`, `docs/AI_GUIDE.md`, `key-facts.json`.
 - [x] Record dead ends, myths, contradictions and unverified items (`docs/research/16-dead-ends-and-gaps.md`).
 - [x] Add glossary, resources and a decisions log.
-- [ ] Pick the first-language coverage for v1 (suggested: Spanish, Hindi/Urdu, Mandarin, Arabic, Portuguese; one profile exists: Telugu-influenced Indian English).
+- [x] Write accent profiles: Telugu-influenced Indian English and Spanish-influenced English.
+- [ ] Pick the first-language coverage for v1 (suggested: Spanish, Hindi/Urdu, Mandarin, Arabic, Portuguese; two profiles exist: Telugu-influenced Indian English and Spanish-influenced English).
 - [ ] Test the draft [training plan](docs/training-plan.md) by hand and correct it. **(next)**
 - [ ] Write the content spec: phoneme set, minimal pairs, passages, 10-minute session templates.
 - [ ] Decide the licence for content (code is MIT; text and audio need a decision) and confirm the repo licence (MIT vs Apache-2.0).

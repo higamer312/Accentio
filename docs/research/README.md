@@ -4,7 +4,7 @@ This folder is the evidence base for Accentio. It has three kinds of file:
 
 - **Topic evidence tables (01–05):** broad tables of studies with links, strength labels and notes on how much of each source was read. They include 97 distinct DOIs; all were resolved on 28 December 2026.
 - **Focused guides (06–13):** short answers, effect sizes, protocols and design rules built from the evidence.
-- **Reference (14–16):** glossary, resources, and dead ends and gaps.
+- **Reference and review (14–17):** glossary, resources, dead ends and gaps, and the Indian English and diaspora review.
 
 Start with the [executive summary](00-executive-summary.md) or the graded [evidence synthesis](../synthesis.md). If you are an AI agent, read [AGENTS.md](../../AGENTS.md) first, then [docs/AI_GUIDE.md](../AI_GUIDE.md).
 
@@ -29,6 +29,7 @@ Start with the [executive summary](00-executive-summary.md) or the graded [evide
 | 14 | [Glossary](14-glossary.md) | Plain definitions of the technical terms used here |
 | 15 | [Resources](15-resources.md) | Datasets, tools, APIs, apps, papers, docs and licences |
 | 16 | [Dead ends and gaps](16-dead-ends-and-gaps.md) | Searches that found nothing, myths, contradictions, unverified items |
+| 17 | [Indian-influenced English and the diaspora](17-indian-english-and-diaspora.md) | Features, diaspora studies, training outcomes, "happiness with voice", multi-part menu |
 | — | [Citation checks](citation-checks.md) | How far each key source was checked; DOI verification |
 | — | [key-facts.json](key-facts.json) | Headline numbers and rules in machine-readable JSON |
 | — | [references.bib](references.bib) | BibTeX for the main papers |
@@ -39,6 +40,8 @@ Related plans and summaries outside this folder:
 - [Draft daily training plan (12 minutes a day, 8 weeks)](../training-plan.md)
 - [Can a plan be built from voice samples?](../voice-sample-plans.md)
 - [Profile: Telugu-influenced Indian English](../profiles/telugu-influenced-indian-english.md)
+- [Profile: Spanish-influenced English](../profiles/spanish-influenced-english.md)
+- [Review: Indian-influenced English and the Indian diaspora](17-indian-english-and-diaspora.md)
 
 ## Three outcomes to keep apart
 

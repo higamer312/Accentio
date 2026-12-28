@@ -16,7 +16,9 @@
 - [docs/synthesis.md](docs/synthesis.md): graded conclusions (A–D)
 - [docs/training-plan.md](docs/training-plan.md): 8-week daily plan that works without an app
 - [docs/voice-sample-plans.md](docs/voice-sample-plans.md): what a plan from voice samples can and cannot do
-- [docs/profiles/telugu-influenced-indian-english.md](docs/profiles/telugu-influenced-indian-english.md): first accent profile
+- [docs/profiles/telugu-influenced-indian-english.md](docs/profiles/telugu-influenced-indian-english.md): accent profile, Telugu-influenced Indian English
+- [docs/profiles/spanish-influenced-english.md](docs/profiles/spanish-influenced-english.md): accent profile, Spanish-influenced English
+- [docs/research/17-indian-english-and-diaspora.md](docs/research/17-indian-english-and-diaspora.md): Indian English, diaspora studies, training outcomes, "happiness with voice", multi-part menu
 - [docs/research/14-glossary.md](docs/research/14-glossary.md): glossary
 - [docs/research/15-resources.md](docs/research/15-resources.md): datasets, tools, papers, apps, licences
 - [docs/research/16-dead-ends-and-gaps.md](docs/research/16-dead-ends-and-gaps.md): failed searches, myths, contradictions, gaps

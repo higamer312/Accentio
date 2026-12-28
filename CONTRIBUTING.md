@@ -16,7 +16,7 @@ Thanks for helping. Accentio is in its research phase. The most useful contribut
 - **Add a study.** Open an issue with the **Add a study** form, or edit the matching file in `docs/research/` and add the paper to `references.bib`.
 - **Challenge or correct a claim.** Open an issue that quotes the sentence and links the source that contradicts it. Negative and null results are welcome.
 - **Add a resource or a dead end.** See [docs/research/15-resources.md](docs/research/15-resources.md) and [docs/research/16-dead-ends-and-gaps.md](docs/research/16-dead-ends-and-gaps.md).
-- **Write an accent profile.** Follow the structure of [the Telugu profile](docs/profiles/telugu-influenced-indian-english.md).
+- **Write an accent profile.** Follow the structure of [the Telugu profile](docs/profiles/telugu-influenced-indian-english.md) or [the Spanish profile](docs/profiles/spanish-influenced-english.md).
 - **Translate.** Plain-language translations of the README are welcome.
 - **Code.** Code starts after the MVP scope in [ROADMAP.md](ROADMAP.md) is settled.
 
