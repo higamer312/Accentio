@@ -1,0 +1,131 @@
+{
+  "schema_version": 1,
+  "updated": "2026-12-28",
+  "note": "Headline numbers and design rules for AI agents. Every number here is copied from the cited file; if this file and a research file disagree, the research file wins. Read AGENTS.md first.",
+  "project": {
+    "name": "Accentio",
+    "status": "research",
+    "code": "none yet",
+    "goal": "Help adults become easier to understand and more confident in their own voice through a 10-15 minute daily session, a plan built from voice samples, and an AI coach that tells them what to repeat.",
+    "frame": "Accent addition, not accent removal. Comprehensibility first.",
+    "layers": ["Clarity (core)", "Presence", "Voice"],
+    "current_licence": "MIT (see LICENSE; Apache-2.0 was recommended in the draft in docs/research/05 and is an open decision)"
+  },
+  "effect_sizes": [
+    {"claim": "Pronunciation instruction vs control", "value": "d = 0.68 [0.49, 0.86]; 77 studies (Saito & Plonsky 2019). d = 0.80; 86 reports, N = 2,782 (Lee, Jang & Plonsky 2015)", "file": "docs/research/06-evidence-pronunciation-training.md"},
+    {"claim": "Comprehensibility vs accentedness gain", "value": "comprehensibility d = 0.610 [0.48, 0.74]; accentedness d = 0.278 [0.12, 0.44]; 17 training studies (Saito 2021)", "file": "docs/research/06-evidence-pronunciation-training.md"},
+    {"claim": "HVPT perception gain", "value": "g = 0.92 pre-post; g = 0.67 vs control; 79 studies (Uchihara, Karas & Thomson 2025)", "file": "docs/research/07-hvpt-and-motor-learning.md"},
+    {"claim": "HVPT transfer to speaking", "value": "g = 0.49 within-group, g = 0.66 between-group; +10.5% trained items, +4.5% untrained; 31 studies (Uchihara, Karas & Thomson 2024)", "file": "docs/research/07-hvpt-and-motor-learning.md"},
+    {"claim": "HVPT dose", "value": "average total 294 minutes, 8.9 sessions; gains level off around 400 minutes (Uchihara, Karas & Thomson 2025)", "file": "docs/research/07-hvpt-and-motor-learning.md"},
+    {"claim": "Spaced vs massed practice", "value": "immediate: massed d = 0.55, expanding 1.00, equal 1.14; at 7 days: massed 0.26 (ns), expanding 1.21, equal 0.99; 53 learners, one vowel contrast (Saito & Chen 2026; online 2025)", "file": "docs/research/06-evidence-pronunciation-training.md"},
+    {"claim": "ASR feedback", "value": "g = 0.69 [0.31, 1.08]; explicit correction 0.86 vs indirect 0.50; 1-4 weeks 0.07, 5-8 weeks 1.01; 15 studies (Ngo, Chen & Lai 2024)", "file": "docs/research/06-evidence-pronunciation-training.md"},
+    {"claim": "Computer-assisted pronunciation training", "value": "d = 0.68; 20 studies, N = 1,014 (Mahdi & Al Khateeb 2019)", "file": "docs/research/06-evidence-pronunciation-training.md"},
+    {"claim": "Functional load", "value": "high-functional-load consonant errors r about -0.56 to -0.62 with comprehensibility; vowel errors not significant (Suzukida & Saito 2021)", "file": "docs/research/08-comprehensibility-and-l1-features.md"},
+    {"claim": "Outcome links", "value": "accentedness-intelligibility r = .32; accentedness-comprehensibility r = .75; fluency-comprehensibility r = .82 (Chau & Huensch 2025, 49 studies); sounds r = .64, prosody r = .59, fluency r = .55 with comprehensibility (Saito 2021)", "file": "docs/research/01-accent-intelligibility.md"}
+  ],
+  "training_design": {
+    "session_minutes": "12-15",
+    "days_per_week": "5-6",
+    "block_weeks": "4-6",
+    "programme_weeks": "6-12",
+    "daily_blocks": [
+      "Warm-up: 2 min, about 20 mixed listening trials, no feedback",
+      "Listening test (HVPT): 7-8 min, 100-150 trials, 20-30 voices, immediate feedback, staircase around 75-85% correct",
+      "Mastery probe: 2 min, 25 unseen trials; advance at >=90% on two sessions (design choice; published anchors 80% and about 79%)",
+      "Speaking drill: 3-4 min, 40-60 trials on 1-3 targets; about 50% right/wrong feedback; 1-2 s delay; acoustic cues",
+      "Record and self-rate: 1-2 min; predict your own score first",
+      "Real talk: 1-2 min unscripted (describe a picture, answer a prompt, summarise)",
+      "Optional Voice & Presence add-on: 2 min (pitch range, loudness variation, pauses, shorten um)"
+    ],
+    "retests": "week 4, 8, 12 and once at week 24",
+    "weekly_review": "one 20-minute session comparing recordings and picking 1-2 targets",
+    "priority_order": [
+      "Word stress and sentence stress",
+      "High-functional-load consonant contrasts for the learner's first language",
+      "Vowel length contrasts in stressed syllables",
+      "Word-final consonants and initial clusters",
+      "Fluency: pace, phrase pauses, fewer long hesitations",
+      "Low-impact polish (th, dark l, exact vowel colour): last or never"
+    ],
+    "first_language_coverage_v1": "suggested, not yet confirmed: Spanish, Hindi/Urdu, Mandarin, Arabic, Portuguese (plus one existing profile: Telugu-influenced Indian English)"
+  },
+  "voice_and_presence": [
+    {"claim": "Morning voice", "value": "women's mean pitch fell 210.8 to 195.0 Hz (-15.9 Hz) after night sleep in one study; small studies disagree on the pattern (see 16)", "file": "docs/research/09-voice-pitch-and-presence.md"},
+    {"claim": "Dehydration", "value": "raises phonation threshold pressure by about 23%", "file": "docs/research/09-voice-pitch-and-presence.md"},
+    {"claim": "Caffeine and posture", "value": "no measured vocal effect from caffeine; no significant voice-range difference sitting vs standing", "file": "docs/research/09-voice-pitch-and-presence.md"},
+    {"claim": "Voice training", "value": "feminising voice therapy raised mean pitch +5.4 semitones and F2 +114 Hz; gains fade about 1.5 semitones in a year without upkeep", "file": "docs/research/09-voice-pitch-and-presence.md"},
+    {"claim": "Charisma and pitch variation", "value": "F0 SD r = 0.64; 80% pitch range r = 0.69 (51 speakers, 98 listeners)", "file": "docs/research/09-voice-pitch-and-presence.md"},
+    {"claim": "Fillers", "value": "each +400 ms filler duration lowers performance rating by about one scale point", "file": "docs/research/09-voice-pitch-and-presence.md"},
+    {"claim": "Accent bias", "value": "standard-accented job candidates rated more hireable d = 0.47; ease of understanding did not explain it (Spence et al. 2022)", "file": "docs/research/01-accent-intelligibility.md"},
+    {"claim": "Red flags", "value": "hoarseness not improving in 3-4 weeks, trouble breathing or swallowing, coughing blood, neck lump, sudden slurred speech: see a clinician (urgent for the last ones)", "file": "docs/research/02-voice-and-speech-therapy.md"}
+  ],
+  "habits_and_practice": [
+    {"claim": "Habit formation", "value": "median 66 days (range 18-254); one missed day did not harm habit formation (Lally et al. 2010)", "file": "docs/research/10-practice-science-and-habits.md"},
+    {"claim": "Implementation intentions", "value": "d = 0.65 [0.60, 0.70]; 94 tests, 8,461 people", "file": "docs/research/10-practice-science-and-habits.md"},
+    {"claim": "Progress monitoring", "value": "d = 0.40; 138 randomised studies", "file": "docs/research/10-practice-science-and-habits.md"},
+    {"claim": "Deliberate practice", "value": "r = 0.38, 14% of performance variance (Macnamara et al. 2014)", "file": "docs/research/10-practice-science-and-habits.md"},
+    {"claim": "Reminder effect", "value": "tailored push raised next-24h engagement only about 4%", "file": "docs/research/03-presentation-and-habits.md"},
+    {"claim": "Dropout", "value": "mental health apps: median 3.9% active at day 15; expect heavy drop-off in weeks 1-2", "file": "docs/research/03-presentation-and-habits.md"}
+  ],
+  "assessment": [
+    {"claim": "GOPT on speechocean762", "value": "phoneme PCC 0.612, word 0.549, sentence 0.742, word stress 0.291; human-human sentence ceiling 0.789", "file": "docs/research/11-assessment-ai-feasibility.md"},
+    {"claim": "GPT-4o as scorer", "value": "sound-level r about 0.21-0.25 vs 0.61-0.69 for purpose-built models; 39.6-40% of AI judgements coherent but wrong", "file": "docs/research/04-speech-technology.md"},
+    {"claim": "First-language identification", "value": "81.4% on 24 speakers, 6 languages, closed set: weak prior only", "file": "docs/research/11-assessment-ai-feasibility.md"},
+    {"claim": "Speech-recognition bias", "value": "word error rates 10-15% higher for non-native speech; accented English 30-50% WER vs 2-8% native; never show WER as a score", "file": "docs/research/11-assessment-ai-feasibility.md"},
+    {"claim": "Free local pipeline", "value": "about r = 0.4-0.6 for sounds and 0.6-0.75 for sentences; good for ranking and coaching, not diagnosis", "file": "docs/research/11-assessment-ai-feasibility.md"},
+    {"claim": "Pricing (Dec 2026, indicative)", "value": "Azure ~$1 per audio hour (prosody add-on ~$0.30/hr, 5 free hrs/month); SpeechSuper $0.004-0.035 per request; Speechace from $40/month for 5,000 short requests", "file": "docs/research/11-assessment-ai-feasibility.md"}
+  ],
+  "ai_backends": {
+    "routes": ["API key (Anthropic, OpenAI, Gemini)", "OpenRouter (OAuth PKCE or key)", "CLI bridge (claude -p, codex exec --json, opencode run, agy -p)", "OpenAI-compatible base URL (Ollama, LM Studio, vLLM, llama.cpp, gateways)"],
+    "cli_commands": {
+      "claude": "claude -p \"prompt\" --output-format json",
+      "codex": "codex exec \"task\" --json",
+      "opencode": "opencode run \"prompt\"",
+      "agy": "agy -p \"prompt\" --output-format json"
+    },
+    "openrouter_base": "https://openrouter.ai/api/v1",
+    "openrouter_free_limits": "20 requests/min, 50/day (1,000/day after a one-time $10 credit purchase)",
+    "hard_rules": [
+      "Never read, copy or store subscription tokens or credential files.",
+      "No Sign in with Claude or Google buttons in our app. Sign in with ChatGPT only via OpenAI's official flow.",
+      "Remove ANTHROPIC_API_KEY and OPENAI_API_KEY from the child environment for CLI bridges.",
+      "Label which plan or key pays for each call.",
+      "Scores come from audio analysis; the LLM only explains and picks drills.",
+      "Every coach reply ends with one concrete thing to repeat.",
+      "The daily session works fully without an LLM.",
+      "Store keys only in the OS keychain or memory, never in logs or on a server."
+    ],
+    "open_terms_question": "Whether an open-source app may launch the user's own claude -p from its UI: terms unclear; ask Anthropic. Prefer Skill/MCP for subscriptions until confirmed."
+  },
+  "do_not_claim": [
+    "Accent removal or a native accent",
+    "A single accent score or a desirability score",
+    "That changing an accent stops bias",
+    "Diagnosis or therapy of any speech or voice disorder",
+    "Speech-recognition word error rate as a pronunciation score",
+    "Numbers from speech LLMs as reliable scores",
+    "That a single short clip diagnoses a learner's sounds",
+    "That a chat model can guess a learner's problems from their first language",
+    "Straw phonation, mouth exercises, power poses, the 21-day habit rule, the 7-38-55 rule, or caffeine drying the voice as facts",
+    "Unlabelled claims from abstract-only or secondary sources"
+  ],
+  "open_questions": [
+    "Which first languages for v1? Suggested: Spanish, Hindi/Urdu, Mandarin, Arabic, Portuguese.",
+    "Voice bank for HVPT: synthetic TTS voices or licensed real recordings? Needs 20-30 voices and a licence check.",
+    "App stack: local-first web app (PWA) plus a small Python analysis service is the simplest fit for MFA and Praat.",
+    "Licence: keep MIT or switch to Apache-2.0 for the patent grant?",
+    "Which AI architecture first: Skill + MCP server, provider adapter, or both?",
+    "How much Presence and Voice belongs in v1?",
+    "Content licence for word lists, passages and audio.",
+    "Listener check: send a 20-second clip to a friend inside the app."
+  ],
+  "repo_map": {
+    "ai_entry": ["AGENTS.md", "CLAUDE.md", "docs/AI_GUIDE.md", "llms.txt"],
+    "takeaway": ["docs/research/00-executive-summary.md", "docs/synthesis.md"],
+    "topic_evidence_tables": ["docs/research/01-accent-intelligibility.md", "docs/research/02-voice-and-speech-therapy.md", "docs/research/03-presentation-and-habits.md", "docs/research/04-speech-technology.md", "docs/research/05-ai-providers-and-landscape.md"],
+    "focused_guides": ["docs/research/06-evidence-pronunciation-training.md", "docs/research/07-hvpt-and-motor-learning.md", "docs/research/08-comprehensibility-and-l1-features.md", "docs/research/09-voice-pitch-and-presence.md", "docs/research/10-practice-science-and-habits.md", "docs/research/11-assessment-ai-feasibility.md", "docs/research/12-ai-backends-byok.md", "docs/research/13-synthesis-accentio-blueprint.md"],
+    "reference": ["docs/research/14-glossary.md", "docs/research/15-resources.md", "docs/research/16-dead-ends-and-gaps.md", "docs/research/citation-checks.md", "docs/research/references.bib", "docs/research/key-facts.json"],
+    "plans": ["docs/training-plan.md", "docs/voice-sample-plans.md", "docs/profiles/telugu-influenced-indian-english.md"],
+    "project": ["README.md", "ROADMAP.md", "CONTRIBUTING.md", "docs/decisions.md", "LICENSE"]
+  }
+}

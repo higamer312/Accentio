@@ -1,0 +1,30 @@
+# Accentio
+
+> Accentio is an open-source, science-backed speech trainer. It helps adults become easier to understand and more confident in their own voice. Status: research phase (28 December 2026); no app code yet. Agents: follow AGENTS.md first. Evidence labels such as [abs] (abstract only), [2nd] (secondary source), "Design choice" and "Not verified" are part of the evidence and must not be removed.
+
+## Start here
+
+- [AGENTS.md](AGENTS.md): rules and repo map for AI agents
+- [docs/AI_GUIDE.md](docs/AI_GUIDE.md): detailed reading paths, key numbers, maintenance playbook
+- [docs/decisions.md](docs/decisions.md): decisions made and decisions still open
+- [docs/research/00-executive-summary.md](docs/research/00-executive-summary.md): the takeaway in one page
+- [docs/research/key-facts.json](docs/research/key-facts.json): machine-readable facts
+
+## Knowledge base
+
+- [docs/research/README.md](docs/research/README.md): research index and evidence grades
+- [docs/synthesis.md](docs/synthesis.md): graded conclusions (A–D)
+- [docs/training-plan.md](docs/training-plan.md): 8-week daily plan that works without an app
+- [docs/voice-sample-plans.md](docs/voice-sample-plans.md): what a plan from voice samples can and cannot do
+- [docs/profiles/telugu-influenced-indian-english.md](docs/profiles/telugu-influenced-indian-english.md): first accent profile
+- [docs/research/14-glossary.md](docs/research/14-glossary.md): glossary
+- [docs/research/15-resources.md](docs/research/15-resources.md): datasets, tools, papers, apps, licences
+- [docs/research/16-dead-ends-and-gaps.md](docs/research/16-dead-ends-and-gaps.md): failed searches, myths, contradictions, gaps
+- [docs/research/citation-checks.md](docs/research/citation-checks.md): how far key sources were checked
+
+## Optional
+
+- [README.md](README.md): project overview
+- [ROADMAP.md](ROADMAP.md): phases and open questions
+- [CONTRIBUTING.md](CONTRIBUTING.md): how to help
+- [docs/research/references.bib](docs/research/references.bib): BibTeX

@@ -1,0 +1,31 @@
+# Decisions log
+
+Short records of decisions that shape Accentio. **Decided** means we act on it. **Open** means the question is still live. Newest context: 28 December 2026.
+
+| # | Decision | Status | Why / notes |
+|---|---|---|---|
+| D1 | Research-first repository: no app code until scope is set | Decided | The user's request: find references and build knowledge first |
+| D2 | Frame the goal as comprehensibility and confidence; **accent addition, not accent removal** | Decided | Training moves comprehensibility about twice as much as accentedness (Saito 2021). "Accent reduction" is not supported (Levis 2018; ASHA) |
+| D3 | Three layers: **Clarity** (core), **Presence**, **Voice** | Decided | Matches the evidence: clarity first; presence and voice are measurable and trainable but separate |
+| D4 | Repo licence: **MIT** | Decided for now; revisit before code | `LICENSE` is MIT. The draft in `docs/research/05` section 8 recommends Apache-2.0 for its patent grant. Open: switch or keep? |
+| D5 | Keep the evidence labels each file already uses; do not silently unify them | Decided | Three systems exist (A–D, Strong/Moderate/Weak, Strong/Moderate/Early/Design choice). See `docs/research/README.md#evidence-grades` |
+| D6 | One repository, one linear numbering: topic evidence tables 01–05, focused guides 06–13, reference 14–16 | Decided | Merges the two research passes (Claude's topic tables and Freebuff's guides) without losing either |
+| D7 | AI architecture: local-first core + two adapter families: Skill/MCP server for the user's own tools, and a provider adapter (API keys, OpenRouter, CLI bridge, OpenAI-compatible) | Partly open: both are kept; which one is built first is open | `docs/research/12` describes the provider adapter. `docs/research/05` recommends Skill + MCP first for subscriptions. They are complementary |
+| D8 | Launching the user's own `claude -p` from Accentio's UI | **Open** | Terms unclear. Ask Anthropic before building it. Prefer Skill/MCP for subscription use until confirmed. Never read or copy credentials |
+| D9 | "Sign in with ChatGPT" in the app | Open: later, only via OpenAI's official flow | `docs/research/05` and `12` agree on the rule; whether it works for a non-coding app needs a prototype |
+| D10 | The daily session must work fully without any LLM | Decided | Privacy, cost and reliability; the LLM is an enhancement |
+| D11 | Scores come from audio analysis; the LLM explains and selects drills | Decided | Speech LLMs score poorly (r ≈ 0.21–0.25) and are confidently wrong about 40% of the time |
+| D12 | Never show speech-recognition word error rate as a pronunciation score | Decided | WER is 10–15% worse for non-native speech and the recogniser guesses from context |
+| D13 | v1 first languages | **Open** | Suggested: Spanish, Hindi/Urdu, Mandarin, Arabic, Portuguese. One profile exists: Telugu-influenced Indian English |
+| D14 | Voice bank for listening training (HVPT) | **Open** | Needs 20–30 voices. Synthetic TTS or licensed real recordings? Check licences |
+| D15 | App stack | **Open** | Suggested: local-first web app (PWA) plus a small Python analysis service (MFA, Praat) |
+| D16 | Content licence for word lists, passages and audio | **Open** | Code is MIT; text and audio need their own statement. "Comma Gets a Cure" is free to use with its notice |
+| D17 | Mastery rule "≥90% on two sessions, step down below 70%" | Design choice; open to test | Published anchors are 80% and about 79% |
+| D18 | Daily dose: 10–15 minutes, 5–6 days a week, 4–6 week blocks | Design choice; open to test | No trial randomises minutes per day |
+| D19 | Default branch on GitHub: `main` | Decided | Set on 28 December 2026. Earlier default was `claude/project-thread-ua5ml7` |
+| D20 | Do not delete dead ends; keep `docs/research/16-dead-ends-and-gaps.md` | Decided | Stops repeated searches and stops myths returning |
+| D21 | AI agent entry points: `AGENTS.md`, `CLAUDE.md` (imports it), `llms.txt`, `docs/AI_GUIDE.md` | Decided | The user asked for maximum AI understandability |
+
+## How to add a decision
+
+Add a row with the next number, the date if needed, the status (**Decided** or **Open**) and a one-line reason. If a decision reverses an earlier one, keep the old row and mark it "Reversed by D…".
