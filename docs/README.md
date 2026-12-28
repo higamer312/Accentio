@@ -1,6 +1,6 @@
 # Accentio knowledge base
 
-This folder holds what we know about accent, speech, voice, practice and AI. The repository is in its research phase: **no app code yet**. Everything here is written so that a person can read it and an AI assistant can use it as context.
+This folder holds what we know about accent, speech, voice, practice and AI. The practice website built from it is in `apps/web`. Everything here is written so that a person can read it and an AI assistant can use it as context.
 
 ## Reading paths
 

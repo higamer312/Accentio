@@ -133,7 +133,7 @@ function pickMimeType(supported: (t: string) => boolean): string | null
 
 ## Task 6: Voice clips and the ear check
 
-**Files:** create `tools/voices/make_clips.py`, `tools/voices/README.md`, `packages/content/voices.json`, `packages/content/clips/`, `tools/voices/ear-check.html`
+**Files:** create `tools/voices/make-clips.mjs`, `tools/voices/README.md`, `packages/content/voices.json`, `packages/content/clips/`, `apps/web/src/screens/EarCheck.tsx`
 
 **Produces:** `voices.json` as `{ "train": string[], "heldBack": string[] }` and clips at `clips/{voice}/{contrastId}/{word}.mp3`
 

@@ -1,6 +1,6 @@
 # 00 — Executive summary: the takeaway
 
-**Status:** research phase, 28 December 2026. No app code yet.
+**Status:** first research pass complete, 28 December 2026. A first practice website is in `apps/web`.
 
 **In one sentence:** Accentio should help adults become easier to understand and more confident in their own voice, through a 10–15 minute daily session, a plan built from their own voice samples, and an AI coach that tells them exactly what to repeat.
 

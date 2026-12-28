@@ -2,7 +2,22 @@
 
 **Accentio is an open-source, science-backed speech trainer.** It helps adults become easier to understand and more confident in their own voice. It gives a short daily practice plan, pronunciation tests, and an AI speech coach that tells you what to repeat.
 
-> **Status: research phase (28 December 2026).** No app code yet. This repository holds the evidence base, the product blueprint, a draft training plan and the roadmap. Start with the [executive summary](docs/research/00-executive-summary.md) or the [evidence synthesis](docs/synthesis.md).
+> **Status: first version of the practice website (28 December 2026).** It trains two sound pairs (V/W and L/R), word stress and short talks. There is no AI coach and no automatic speech score yet. The voices still need a [check by human listeners](tools/voices/README.md#ear-check). For the evidence behind it, start with the [executive summary](docs/research/00-executive-summary.md) or the [evidence synthesis](docs/synthesis.md).
+
+## Try it
+
+You need [Node.js](https://nodejs.org) 22 or later.
+
+```
+npm install
+npm run dev
+```
+
+Open the address it prints. One session takes 12 or 16 minutes: listen, say it, stress it, use it, redo. The listener check on the same page measures how much another person understands.
+
+**Your data stays in your browser.** There is no account, server or tracking. Recordings leave your device only when you share them yourself. Use "Save a copy" on the Progress page to keep a backup.
+
+To run the checks: `npm test`, `npm run typecheck` and `npm run e2e` (first time: `npx playwright install chromium`).
 
 ## Why Accentio
 
@@ -82,16 +97,20 @@ Based on provider terms read on 28 December 2026. Details: [12](docs/research/12
 
 ```
 README.md  AGENTS.md  CLAUDE.md  llms.txt  ROADMAP.md  CONTRIBUTING.md  LICENSE
+apps/web/            the practice website (React, Vite)
+packages/core/       session, listening and scoring rules, with tests
+packages/content/    word pairs, sentences, prompts, listening clips
+tools/voices/        makes the listening clips
 docs/
   README.md  AI_GUIDE.md  decisions.md  synthesis.md  training-plan.md  voice-sample-plans.md
   profiles/telugu-influenced-indian-english.md
   research/  00 executive summary, 01–16 research files, citation-checks.md,
              key-facts.json, references.bib
-.github/ISSUE_TEMPLATE/add-a-study.yml
+.github/  issue form, tests, publishing
 ```
 
 ## Sources and licence
 
 Every claim links to a paper or an official document. Full citations are in [references.bib](docs/research/references.bib). How far key sources were checked is in [citation-checks.md](docs/research/citation-checks.md).
 
-Repository licence: [MIT](LICENSE). The licence for content (word lists, passages, audio) is still open; see [decisions](docs/decisions.md) (D4, D16).
+Repository licence: [MIT](LICENSE). Data and voices: [DATA_LICENSES.md](DATA_LICENSES.md). The licence for content (word lists, passages, audio) is still open; see [decisions](docs/decisions.md) (D4, D16).

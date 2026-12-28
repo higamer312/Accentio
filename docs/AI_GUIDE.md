@@ -7,7 +7,7 @@ Read [AGENTS.md](../AGENTS.md) first. It holds the non-negotiables. This file gi
 ## 1. The 60-second briefing
 
 - **What:** Accentio is an open-source, science-backed speech trainer for adults who want to be easier to understand and more confident in their own voice.
-- **Status:** research phase (28 December 2026). No app code exists. Do not write app code unless the user asks.
+- **Status:** first version of the practice website (28 December 2026), in `apps/web`. Do not start a new phase unless the user asks.
 - **Goal frame:** comprehensibility and confidence first. **Accent addition, not accent removal.** Never promise a native accent.
 - **Three layers:** **Clarity** (core: stress, rhythm, high-impact sounds, fluency), **Presence** (pitch variation, loudness variation, pace, fillers, pausing), **Voice** (warm-up, pitch floor, resonance, hydration, sleep).
 - **Training engine:** a 10–15 minute daily session: multi-voice listening training (HVPT) → speaking drill with explicit feedback → short unscripted talk. Spaced practice over 4–6 week blocks.

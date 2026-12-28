@@ -4,7 +4,7 @@ This file tells any AI assistant (Claude Code, Codex, OpenCode, Antigravity, or 
 
 ## What this repo is
 
-Accentio is an open-source, science-backed speech trainer. It helps adults become easier to understand and more confident in their own voice. **Status: research phase, 28 December 2026. There is no app code yet.** Do not start building an app unless the user asks for it.
+Accentio is an open-source, science-backed speech trainer. It helps adults become easier to understand and more confident in their own voice. **Status: first version of the practice website, 28 December 2026.** There is no AI coach and no automatic speech score yet. Do not start a new phase unless the user asks for it.
 
 ## Read in this order
 
@@ -50,6 +50,7 @@ Machine-readable facts: [docs/research/key-facts.json](docs/research/key-facts.j
 | `docs/research/citation-checks.md` | How far key sources were checked |
 | `docs/research/key-facts.json` | Machine-readable facts |
 | `docs/research/references.bib` | BibTeX |
+| `apps/web`, `packages/`, `tools/voices` | Practice website, its rules and content, clip maker |
 | `ROADMAP.md` | Phases and open questions |
 | `CONTRIBUTING.md` | How people can help |
 | `.github/ISSUE_TEMPLATE/add-a-study.yml` | "Add a study" issue form |
@@ -91,6 +92,7 @@ Machine-readable facts: [docs/research/key-facts.json](docs/research/key-facts.j
 ## Current state (28 December 2026)
 
 - First research pass is complete. 97 DOIs were resolved; key sources were checked; plans and profiles were drafted.
-- No app code, no tests, no build.
+- The practice website (phase 1) is in `apps/web`, with its rules in `packages/core` and its words and clips in `packages/content`. Run `npm test`, `npm run typecheck` and `npm run e2e` before you commit code.
+- The computer voices have not had their [ear check](tools/voices/README.md#ear-check) yet.
 - Open decisions: v1 first languages; HVPT voice bank; app stack; licence (MIT vs Apache-2.0); AI architecture order; how much Presence/Voice is in v1; content licence. See [docs/decisions.md](docs/decisions.md).
 - Likely next steps: confirm v1 languages, write the content spec, try the training plan by hand, then build the MVP.
