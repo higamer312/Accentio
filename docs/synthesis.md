@@ -75,7 +75,7 @@ So Accentio can help someone be understood, sound more confident, or move toward
 
 ## Where the evidence runs out
 
-- Most studies cover adults learning English as a second language. Native speakers with regional accents are barely studied.
+- Most studies cover adults learning English as a second language. Native speakers with regional accents are barely studied. The [Telugu-influenced Indian English profile](profiles/telugu-influenced-indian-english.md) gathers what little was found.
 - Few studies test real conversation, or test again months later.
 - No trial of an AI chat coach for accent training was found, though the search was not exhaustive.
 - The best daily amount of practice is unknown.

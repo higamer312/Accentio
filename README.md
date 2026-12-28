@@ -22,6 +22,7 @@ Accentio is an open-source speech practice coach in the making. The goal is to h
 |---|---|
 | [What the evidence says](docs/synthesis.md) | What makes accents easy to understand, how to train it, small fixes, and why voices get deeper |
 | [Draft daily training plan](docs/training-plan.md) | 12 minutes a day for eight weeks, usable without an app |
+| [Profile: Telugu-influenced Indian English](docs/profiles/telugu-influenced-indian-english.md) | The first accent profile, including whether adults can change the accent of their first language |
 | [Plans from voice samples](docs/voice-sample-plans.md) | What a recording can and cannot tell you |
 | [docs/research](docs/research/README.md) | The evidence base, by topic, and how evidence is graded |
 | [CONTRIBUTING.md](CONTRIBUTING.md) | How to add a study, correct a claim or suggest an exercise |

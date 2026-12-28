@@ -4,6 +4,8 @@ About 12 minutes a day, five days a week, for eight weeks. You need only a phone
 
 **This plan is a draft.** Its parts have evidence behind them, but the combination, the minutes and the eight weeks have not been tested. The grades are explained in the [research guide](research/README.md#evidence-grades). It is speaking practice, not therapy. Stop if your throat hurts, and check the [warning signs](synthesis.md#why-a-voice-sometimes-gets-deeper) first if your voice has changed.
 
+If there is a [profile](profiles/telugu-influenced-indian-english.md) for your accent, use its targets and exercises with this daily routine.
+
 ## Before you start: two baseline days
 
 Record in a quiet room, with the same phone, at the same distance and time of day.
