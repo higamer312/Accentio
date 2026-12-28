@@ -6,7 +6,7 @@
   "workspaces": ["packages/*", "apps/*"],
   "scripts": {
     "dev": "npm run dev -w @accentio/web",
-    "build": "npm run build -w @accentio/web",
+    "build": "npm run build -w @accentio/web && node tools/site/build-library.mjs",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "e2e": "playwright test"

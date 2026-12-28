@@ -4,10 +4,10 @@
 // Relative links between pages keep working; links to other repo files open on GitHub.
 // Run it through the root build: npm run build (web app first, then this script).
 
-import { marked } from 'marked';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { renderDocument } from './markdown.mjs';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(HERE, '../..');
@@ -34,39 +34,12 @@ function findMarkdown(dir, found = []) {
   return found;
 }
 
-// GitHub-style heading id. Keep this rule the same as the repo link checks.
-function slug(text) {
-  return text.toLowerCase().trim().replace(/[^\p{L}\p{N}_\- ]/gu, '').replace(/ /g, '-');
-}
-
-function decodeEntities(text) {
-  return text
-    .replace(/&#x([0-9a-f]+);/gi, (_, hex) => String.fromCodePoint(parseInt(hex, 16)))
-    .replace(/&#(\d+);/g, (_, num) => String.fromCodePoint(Number(num)))
-    .replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"')
-    .replace(/&#39;|&apos;/g, "'").replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&');
-}
-
-function plain(text) {
-  return text
-    .replace(/!\[([^\]]*)\]\([^)]*\)/g, '$1')
-    .replace(/\[([^\]]*)\]\([^)]*\)/g, '$1')
-    .replace(/[`*_~]/g, '')
-    .replace(/\s+/g, ' ')
-    .trim();
-}
-
 // 1. Read every Markdown file and collect its title and first line.
 const files = findMarkdown(ROOT).sort();
 const pages = files.map((rel) => {
   const md = fs.readFileSync(path.join(ROOT, rel), 'utf8');
-  const tokens = marked.lexer(md);
-  const h1 = tokens.find((t) => t.type === 'heading' && t.depth === 1);
-  const para = tokens.find((t) => t.type === 'paragraph');
-  const title = h1 ? plain(h1.text) : path.posix.basename(rel, '.md');
-  let description = para ? plain(para.text) : '';
-  if (description.length > 160) description = `${description.slice(0, 155).replace(/\s+\S*$/, '')} …`;
-  return { rel, outRel: rel.replace(/\.md$/, '.html'), md, tokens, title, description };
+  const { title, description } = renderDocument(md);
+  return { rel, outRel: rel.replace(/\.md$/, '.html'), md, title: title || path.posix.basename(rel, '.md'), description };
 });
 const pageByRel = new Map(pages.map((p) => [p.rel, p]));
 
@@ -160,26 +133,7 @@ function rewriteLink(href, page, isImage = false) {
   return `${BLOB}${target}`;
 }
 
-// 4. Render one Markdown page to HTML with heading ids and table wrappers.
-function renderMarkdown(page) {
-  marked.walkTokens(page.tokens, (t) => {
-    if (t.type === 'link') t.href = rewriteLink(t.href, page);
-    else if (t.type === 'image') t.href = rewriteLink(t.href, page, true);
-  });
-  let html = marked.parser(page.tokens);
-  html = html.replace(/<table([^>]*)>/g, '<div class="table-wrap"><table$1>').replace(/<\/table>/g, '</table></div>');
-  const seen = new Map();
-  html = html.replace(/<h([1-6])>([\s\S]*?)<\/h\1>/g, (_m, level, inner) => {
-    const text = decodeEntities(inner.replace(/<[^>]+>/g, ''));
-    const base = slug(text) || 'section';
-    const count = seen.get(base) ?? 0;
-    seen.set(base, count + 1);
-    return `<h${level} id="${count ? `${base}-${count}` : base}">${inner}</h${level}>`;
-  });
-  return html;
-}
-
-// 5. Shared page frame.
+// 4. Shared page frame.
 function sidebarHtml(page, pageDir) {
   return GROUPS.map((group) => {
     const items = group.items.map((item) => {
@@ -227,14 +181,14 @@ function shell({ page = null, pageDir, title, description, body }) {
 `;
 }
 
-// 6. Write everything.
+// 5. Write everything.
 fs.rmSync(OUT, { recursive: true, force: true });
 fs.mkdirSync(OUT, { recursive: true });
 
 let rendered = 0;
 for (const page of pages) {
   const pageDir = path.posix.dirname(page.outRel);
-  const html = renderMarkdown(page);
+  const html = renderDocument(page.md, (href, isImage) => rewriteLink(href, page, isImage)).html;
   const source = `${BLOB}${page.rel}`;
   const body = `${html}
 <p class="docmeta">Source file: <a href="${source}">${escapeHtml(page.rel)}</a> on GitHub. Part of the Accentio Library.</p>`;
