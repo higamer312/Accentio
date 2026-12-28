@@ -1,0 +1,21 @@
+{
+ "train": [
+  "af_heart",
+  "af_alloy",
+  "af_aoede",
+  "af_bella",
+  "af_kore",
+  "af_nicole",
+  "am_fenrir",
+  "am_michael",
+  "bf_emma",
+  "bf_isabella",
+  "bm_fable",
+  "af_sarah"
+ ],
+ "heldBack": [
+  "af_nova",
+  "am_puck",
+  "bm_george"
+ ]
+}

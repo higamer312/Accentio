@@ -1,0 +1,330 @@
+[
+ {
+  "id": "v-w",
+  "title": "V and W",
+  "labelA": "V",
+  "labelB": "W",
+  "source": "https://doi.org/10.1075/jslp.20033.gro",
+  "grade": "C",
+  "why": "Hindi speakers of English were close to guessing on these two, even after years in the US. Many word pairs depend on the difference.",
+  "soundCue": "V buzzes the whole way through. W starts like a quick \"oo\" and glides into the vowel.",
+  "mouthCue": "For V, let your top teeth touch your bottom lip. For W, round your lips and let your teeth touch nothing.",
+  "pairs": [
+   {
+    "a": "vest",
+    "b": "west"
+   },
+   {
+    "a": "vine",
+    "b": "wine"
+   },
+   {
+    "a": "veil",
+    "b": "whale"
+   },
+   {
+    "a": "verse",
+    "b": "worse"
+   },
+   {
+    "a": "vet",
+    "b": "wet"
+   },
+   {
+    "a": "vow",
+    "b": "wow"
+   },
+   {
+    "a": "vent",
+    "b": "went"
+   },
+   {
+    "a": "veal",
+    "b": "wheel"
+   },
+   {
+    "a": "vile",
+    "b": "while"
+   },
+   {
+    "a": "viper",
+    "b": "wiper"
+   },
+   {
+    "a": "vein",
+    "b": "wane"
+   },
+   {
+    "a": "vary",
+    "b": "wary"
+   },
+   {
+    "a": "visor",
+    "b": "wiser"
+   },
+   {
+    "a": "vicar",
+    "b": "wicker"
+   },
+   {
+    "a": "veer",
+    "b": "weir"
+   },
+   {
+    "a": "vim",
+    "b": "whim"
+   },
+   {
+    "a": "vie",
+    "b": "why"
+   }
+  ],
+  "phrases": [
+   {
+    "a": "vine",
+    "b": "wine",
+    "frame": "That is a very old ___."
+   },
+   {
+    "a": "vine",
+    "b": "wine",
+    "frame": "She showed me the ___."
+   },
+   {
+    "a": "vine",
+    "b": "wine",
+    "frame": "We talked about the ___."
+   },
+   {
+    "a": "veil",
+    "b": "whale",
+    "frame": "He drew a white ___."
+   },
+   {
+    "a": "veil",
+    "b": "whale",
+    "frame": "I can see the ___."
+   },
+   {
+    "a": "veil",
+    "b": "whale",
+    "frame": "The ___ was beautiful."
+   },
+   {
+    "a": "vest",
+    "b": "west",
+    "frame": "He pointed to the ___."
+   },
+   {
+    "a": "vest",
+    "b": "west",
+    "frame": "She looked at the ___."
+   },
+   {
+    "a": "vow",
+    "b": "wow",
+    "frame": "I heard a quiet ___."
+   },
+   {
+    "a": "vow",
+    "b": "wow",
+    "frame": "It ended with a ___."
+   },
+   {
+    "a": "veal",
+    "b": "wheel",
+    "frame": "Where did you put the ___?"
+   },
+   {
+    "a": "veal",
+    "b": "wheel",
+    "frame": "The ___ looks good."
+   },
+   {
+    "a": "veal",
+    "b": "wheel",
+    "frame": "They brought the wrong ___."
+   },
+   {
+    "a": "viper",
+    "b": "wiper",
+    "frame": "Be careful with that ___."
+   },
+   {
+    "a": "viper",
+    "b": "wiper",
+    "frame": "The ___ moved quickly."
+   }
+  ]
+ },
+ {
+  "id": "l-r",
+  "title": "L and R",
+  "labelA": "L",
+  "labelB": "R",
+  "source": "https://doi.org/10.3389/fcomm.2021.627378",
+  "grade": "B",
+  "why": "This is one of the sound differences that separates the most English words, so mixing them up costs understanding.",
+  "soundCue": "L sounds light and clear. R sounds darker and lower, almost like a soft growl.",
+  "mouthCue": "For L, press your tongue tip behind your top teeth. For R, pull your tongue back and let it touch nothing.",
+  "pairs": [
+   {
+    "a": "light",
+    "b": "right"
+   },
+   {
+    "a": "long",
+    "b": "wrong"
+   },
+   {
+    "a": "load",
+    "b": "road"
+   },
+   {
+    "a": "lock",
+    "b": "rock"
+   },
+   {
+    "a": "late",
+    "b": "rate"
+   },
+   {
+    "a": "lane",
+    "b": "rain"
+   },
+   {
+    "a": "lake",
+    "b": "rake"
+   },
+   {
+    "a": "lice",
+    "b": "rice"
+   },
+   {
+    "a": "lip",
+    "b": "rip"
+   },
+   {
+    "a": "law",
+    "b": "raw"
+   },
+   {
+    "a": "glass",
+    "b": "grass"
+   },
+   {
+    "a": "cloud",
+    "b": "crowd"
+   },
+   {
+    "a": "fly",
+    "b": "fry"
+   },
+   {
+    "a": "play",
+    "b": "pray"
+   },
+   {
+    "a": "lamp",
+    "b": "ramp"
+   },
+   {
+    "a": "list",
+    "b": "wrist"
+   },
+   {
+    "a": "lace",
+    "b": "race"
+   },
+   {
+    "a": "lap",
+    "b": "wrap"
+   },
+   {
+    "a": "collect",
+    "b": "correct"
+   },
+   {
+    "a": "alive",
+    "b": "arrive"
+   }
+  ],
+  "phrases": [
+   {
+    "a": "light",
+    "b": "right",
+    "frame": "That one looks ___."
+   },
+   {
+    "a": "glass",
+    "b": "grass",
+    "frame": "Please keep off the ___."
+   },
+   {
+    "a": "lock",
+    "b": "rock",
+    "frame": "He picked up the ___."
+   },
+   {
+    "a": "lake",
+    "b": "rake",
+    "frame": "We found it by the ___."
+   },
+   {
+    "a": "cloud",
+    "b": "crowd",
+    "frame": "Look at that big ___."
+   },
+   {
+    "a": "lamp",
+    "b": "ramp",
+    "frame": "The ___ is over there."
+   },
+   {
+    "a": "list",
+    "b": "wrist",
+    "frame": "She wrote it on her ___."
+   },
+   {
+    "a": "load",
+    "b": "road",
+    "frame": "That was a long ___."
+   },
+   {
+    "a": "lane",
+    "b": "rain",
+    "frame": "I got lost in the ___."
+   },
+   {
+    "a": "lice",
+    "b": "rice",
+    "frame": "There was ___ everywhere."
+   },
+   {
+    "a": "play",
+    "b": "pray",
+    "frame": "They ___ every day."
+   },
+   {
+    "a": "collect",
+    "b": "correct",
+    "frame": "I will ___ your papers."
+   },
+   {
+    "a": "fly",
+    "b": "fry",
+    "frame": "Can you ___ it?"
+   },
+   {
+    "a": "lip",
+    "b": "rip",
+    "frame": "I noticed a small ___."
+   },
+   {
+    "a": "lace",
+    "b": "race",
+    "frame": "It was a beautiful ___."
+   }
+  ]
+ }
+]

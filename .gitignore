@@ -1,5 +1,5 @@
 # Dependencies
-node_modules/
+node_modules
 .venv/
 __pycache__/
 *.pyc
@@ -12,6 +12,7 @@ out/
 
 # Local data (voice recordings, models, caches)
 data/
+!packages/content/data/
 recordings/
 models/
 .cache/
@@ -36,3 +37,10 @@ models/
 .DS_Store
 .idea/
 .vscode/
+
+# Test output
+test-results/
+playwright-report/
+
+# Listening clips made by tools/voices are not personal recordings
+!packages/content/clips/**/*.mp3
