@@ -9,6 +9,8 @@ This folder holds what we know about accent, speech, voice, practice and AI. The
 | Get the answer in one page | [Executive summary](research/00-executive-summary.md) → [README](../README.md) |
 | Understand the graded conclusions | [Evidence synthesis](synthesis.md) |
 | Start practising today | [Draft training plan](training-plan.md) |
+| Practise with a profile for your accent | [Telugu-influenced Indian English](profiles/telugu-influenced-indian-english.md) · [Spanish-influenced English](profiles/spanish-influenced-english.md) → [Draft training plan](training-plan.md) |
+| Understand Indian English and the Indian diaspora | [Indian-influenced English and the diaspora](research/17-indian-english-and-diaspora.md) → [Telugu profile](profiles/telugu-influenced-indian-english.md) |
 | Know what a recording can and cannot tell us | [Voice-sample plans](voice-sample-plans.md) → [Speech technology](research/04-speech-technology.md) |
 | Plan the product or build the MVP | [Blueprint](research/13-synthesis-accentio-blueprint.md) → [ROADMAP](../ROADMAP.md) → [Decisions](decisions.md) |
 | Connect an AI provider | [AI backends](research/12-ai-backends-byok.md) → [AI providers and landscape](research/05-ai-providers-and-landscape.md) |
@@ -27,13 +29,15 @@ This folder holds what we know about accent, speech, voice, practice and AI. The
 | [research/14-glossary.md](research/14-glossary.md) | Plain definitions of technical terms |
 | [research/15-resources.md](research/15-resources.md) | Datasets, tools, APIs, apps, papers, docs, licences |
 | [research/16-dead-ends-and-gaps.md](research/16-dead-ends-and-gaps.md) | Failed searches, myths, contradictions, unverified items |
+| [research/17-indian-english-and-diaspora.md](research/17-indian-english-and-diaspora.md) | Indian English, diaspora studies, training outcomes, satisfaction with a chosen voice change |
 | [research/citation-checks.md](research/citation-checks.md) | How far key sources were checked |
 | [research/key-facts.json](research/key-facts.json) | Headline numbers in machine-readable JSON |
 | [research/references.bib](research/references.bib) | BibTeX entries |
 | [synthesis.md](synthesis.md) | Graded conclusions from the topic tables (A–D grades) |
 | [training-plan.md](training-plan.md) | 8-week, 12-minute daily plan that works without an app |
 | [voice-sample-plans.md](voice-sample-plans.md) | What a plan from voice samples can and cannot do |
-| [profiles/telugu-influenced-indian-english.md](profiles/telugu-influenced-indian-english.md) | First accent profile |
+| [profiles/telugu-influenced-indian-english.md](profiles/telugu-influenced-indian-english.md) | Accent profile: Telugu-influenced Indian English |
+| [profiles/spanish-influenced-english.md](profiles/spanish-influenced-english.md) | Accent profile: Spanish-influenced English |
 | [App design](superpowers/specs/2026-12-28-accentio-app-design.md) and [phase 1 plan](superpowers/plans/2026-12-28-practice-website.md) | Proposed, not yet approved |
 | [AI_GUIDE.md](AI_GUIDE.md) | Detailed onboarding and working rules for AI assistants |
 | [decisions.md](decisions.md) | Decisions made and decisions still open |
@@ -59,7 +63,7 @@ Keep the label that a file uses when you quote it. Do not merge labels across fi
 
 ## Status and warnings
 
-- Research only, as of 28 December 2026. No app has been built or tested.
+- Research and first practice website, as of 28 December 2026. The website is in `apps/web`. There is no AI coach and no automatic speech score yet.
 - Many claims rest on abstracts or secondary sources. They are marked `[abs]` or `[2nd]`. Check the full text before putting a number in product text.
 - AI provider terms, prices and tool licences change. Re-check before coding or publishing.
 - This is not medical advice. See the red flags in [synthesis.md](synthesis.md#why-a-voice-sometimes-gets-deeper) and [research/02-voice-and-speech-therapy.md](research/02-voice-and-speech-therapy.md).

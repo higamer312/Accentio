@@ -50,7 +50,7 @@ These are the most common targets for each group. The evidence base is uneven: s
 
 | First language | Priority targets |
 |---|---|
-| **Spanish** | Add a vowel before /s/-clusters ("eschool" -> "school"); /b/ vs /v/; /iː/ vs /ɪ/; /æ/ vs /e/; "th" -> /t, d/; weak final consonants; stress timing. |
+| **Spanish** | Puff of air after /p, t, k/; vowel quality in /iː/ vs /ɪ/ and /æ/ vs /e/; final /t, d/ and -ed endings; vowel reduction (weak syllables); /b/ vs /v/; extra vowel before /s/-clusters ("eschool" -> "school"); "th" -> /t, d/ (low priority). See the [Spanish profile](../profiles/spanish-influenced-english.md). |
 | **Mandarin** | Vowel length/quality (tense–lax); extra vowel in clusters; /l/ vs /n/; "th" -> /s/; final consonant devoicing; word stress; consonant deletion. |
 | **Hindi / Urdu** | /v/ vs /w/; retroflex stops for /t, d/; aspirated /p t k/ (puff of air); /z/ -> /s/; "th" -> dental stops; long vs short vowels; extra vowels in clusters; unpredictable word stress. |
 | **Arabic** | /p/ -> /b/ (only 36% correct in one study); /v/ -> /f/; /tʃ/ vs /ʃ/; "th" -> /t, s/; /ɪ/ vs /e/; /ʌ/ vs /ɒ/; unaspirated /p t k/. |
@@ -66,6 +66,8 @@ These are the most common targets for each group. The evidence base is uneven: s
 | **Farsi** | Extra vowel before initial clusters ("eschool", "estrit"); "th" -> /t, d, z/; /ɪ/ vs /iː/; /æ/ vs /e/; /w/ -> /v/; fixed stress pattern. |
 
 **English is assumed as the target language.** A Tagalog accent intelligibility study of the same quality as the Arabic or Mandarin ones was not found. Some percentages come from small convenience samples, so treat them as indicative.
+
+Profiles with graded targets and exercises exist for [Spanish-influenced English](../profiles/spanish-influenced-english.md) and [Telugu-influenced Indian English](../profiles/telugu-influenced-indian-english.md). The [Indian English and diaspora review](17-indian-english-and-diaspora.md) covers Hindi, Telugu and other Indian-language speakers.
 
 ## 5. Priority lists from researchers
 

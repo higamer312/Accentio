@@ -4,7 +4,7 @@ About 12 minutes a day, five days a week, for eight weeks. You need only a phone
 
 **This plan is a draft.** Its parts have evidence behind them, but the combination, the minutes and the eight weeks have not been tested. The grades are explained in the [research guide](research/README.md#evidence-grades). It is speaking practice, not therapy. Stop if your throat hurts, and check the [warning signs](synthesis.md#why-a-voice-sometimes-gets-deeper) first if your voice has changed.
 
-If there is a [profile](profiles/telugu-influenced-indian-english.md) for your accent, use its targets and exercises with this daily routine.
+If there is a profile for your accent ([Telugu-influenced Indian English](profiles/telugu-influenced-indian-english.md), [Spanish-influenced English](profiles/spanish-influenced-english.md)), use its targets and exercises with this daily routine. For a wider menu of parts (voice, presentation, real listeners), see [17](research/17-indian-english-and-diaspora.md).
 
 ## Before you start: two baseline days
 
@@ -36,7 +36,7 @@ The share of words written down correctly is your **intelligibility score**. The
 | 0 to 4 | **Listen** | Hear one word of a pair, such as "light" or "right", decide which it was, then check. Use several different voices, from a tool such as [English Accent Coach](https://www.englishaccentcoach.com/) or dictionary recordings | A for hearing, B for speaking |
 | 4 to 7 | **Say it** | Say ten words or short phrases with your contrast. Over-enunciate, then say each at a natural speed. Compare with a model and name one thing to change | B |
 | 7 to 9 | **Stress it** | Say three of your ten words with the strong syllable longer and louder. Then say one sentence three ways: "**I** sent it Tuesday", "I **sent** it Tuesday", "I sent it **Tuesday**" | B |
-| 9 to 11 | **Use it** | Record one minute of free talk that uses today's sound or words. Replay it and choose one thing to keep and one to fix | C |
+| 9 to 11 | **Use it** | Record one minute of free talk that uses today's sound or words. Replay it and choose one thing to keep and one thing to fix | C |
 | 11 to 12 | **Redo it** | Say the weakest sentence again | C |
 
 A warm-up is optional. Humming or gliding through a straw is popular, but a review of people with voice disorders did not find it clearly better than other therapy ([Pozzali et al. 2024](https://doi.org/10.1016/j.jvoice.2021.06.009)) (not read in full).
