@@ -1,0 +1,28 @@
+name: Add a study
+description: Suggest a source for the research base
+labels: [research]
+body:
+  - type: input
+    id: citation
+    attributes:
+      label: Citation and DOI or link
+    validations:
+      required: true
+  - type: textarea
+    id: finding
+    attributes:
+      label: What did it find?
+      description: Participants, what was measured, main result and its size.
+    validations:
+      required: true
+  - type: textarea
+    id: limits
+    attributes:
+      label: Main limitations
+  - type: dropdown
+    id: depth
+    attributes:
+      label: How much of it did you read?
+      options: [Full text, Abstract, Record only]
+    validations:
+      required: true
