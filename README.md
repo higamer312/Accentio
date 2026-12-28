@@ -14,18 +14,33 @@ Accentio is an open-source speech practice coach in the making. The goal is to h
 ## What it is not
 
 - It does not treat an accent as a disorder. An accent is a normal feature of speech.
-- It is not medical care and does not replace a speech-language pathologist. See a doctor about hoarseness or a voice change that lasts more than four weeks, or sooner if you have trouble breathing or swallowing, cough up blood, have a lump in your neck, or smoke.
+- It is not medical care and does not replace a speech-language pathologist. See a doctor about hoarseness that lasts more than three weeks, or straight away if you have trouble breathing or swallowing, cough up blood, or have a lump in your neck.
 
 ## Find your way around
 
 | Path | What it holds |
 |---|---|
+| [What the evidence says](docs/synthesis.md) | What makes accents easy to understand, how to train it, small fixes, and why voices get deeper |
+| [Draft daily training plan](docs/training-plan.md) | 12 minutes a day for eight weeks, usable without an app |
+| [Plans from voice samples](docs/voice-sample-plans.md) | What a recording can and cannot tell you |
 | [docs/research](docs/research/README.md) | The evidence base, by topic, and how evidence is graded |
 | [CONTRIBUTING.md](CONTRIBUTING.md) | How to add a study, correct a claim or suggest an exercise |
 
+## Using your own AI
+
+This is the planned support, based on provider terms read on 28 December 2026. Details and sources are in the [provider research](docs/research/05-ai-providers-and-landscape.md).
+
+| You have | Planned route |
+|---|---|
+| Claude subscription | Accentio plugs into your own Claude Code. Apps may not offer Claude login or use plan credentials |
+| ChatGPT plan | Accentio plugs into Codex, or you sign in with ChatGPT, which OpenAI offers in preview for open-source apps that run on your device |
+| Antigravity CLI | Accentio plugs into the unmodified tool |
+| OpenCode | Accentio plugs into it, with whichever provider you set up there |
+| OpenRouter, OpenAI-compatible or Claude API key, or a local model | Accentio calls it directly |
+
 ## Roadmap
 
-1. **Research:** gather and check the evidence. *(now)*
-2. **Training plan:** turn it into a daily plan that a person can follow without an app.
+1. **Research:** gather and check the evidence. *(first version done)*
+2. **Training plan:** try the draft daily plan without an app and correct it. *(next)*
 3. **Prototype:** recording, feedback and reminders, on top of a user's own AI.
 4. **Pilot:** measure whether listeners really understand people better after training.

@@ -2,13 +2,15 @@
 
 ## Topics
 
-| # | Topic | Status |
-|---|---|---|
-| 1 | Accent, intelligibility and accent training | In progress |
-| 2 | Voice and speech therapy, including why voices get deeper | In progress |
-| 3 | Presentation skills, listener perception, habits and practice science | In progress |
-| 4 | Speech assessment tools, datasets and plans from voice samples | In progress |
-| 5 | AI providers, open-source tools and existing apps | In progress |
+| # | Topic |
+|---|---|
+| 1 | [Accent, intelligibility and accent training](01-accent-intelligibility.md) |
+| 2 | [Voice and speech therapy, including why voices get deeper](02-voice-and-speech-therapy.md) |
+| 3 | [Presentation skills, listener perception, habits and practice science](03-presentation-and-habits.md) |
+| 4 | [Speech assessment tools, datasets and plans from voice samples](04-speech-technology.md) |
+| 5 | [AI providers, open-source tools and existing apps](05-ai-providers-and-landscape.md) |
+
+Each file uses its own strength labels, explained at its top. The [synthesis](../synthesis.md) and [training plan](../training-plan.md) use the A to D scale below. Many rows in the topic files rest on abstracts, and they say so.
 
 ## Three outcomes to keep apart
 
