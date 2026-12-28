@@ -105,7 +105,7 @@ There are three systems, kept on purpose so that we do not silently upgrade old 
 | Tables in files 01–05 | **Strong / Moderate / Weak** | Meta-analysis or repeated finding / controlled study or several consistent small studies / single small or uncontrolled study |
 | Guides 06–13 | **Strong / Moderate / Early / Design choice / Not verified** | Several meta-analyses agree / some controlled evidence / one or a few small studies / fits the evidence but untested / not confirmed |
 
-Read-depth labels in files 01–05: `[full]` page text opened (sometimes truncated); `[abs]` abstract only; `[2nd]` seen only via another source.
+Read-depth labels (files 01–05, and `[abs]`/`[2nd]` in review 17): `[full]` page text opened (sometimes truncated); `[abs]` abstract only; `[2nd]` seen only via another source.
 
 Rule: **quote the label with the claim.** If you combine sources with different labels, say so and use the weaker one.
 
@@ -114,7 +114,7 @@ Rule: **quote the label with the claim.** If you combine sources with different 
 Before you propose a search or a feature, read [16-dead-ends-and-gaps](research/16-dead-ends-and-gaps.md). In short:
 
 - No large independent RCT of a consumer pronunciation app; no trial randomising minutes per day; no trial of an AI chat coach for accents (brief search).
-- Myths we reject: accent removal, 7-38-55, power poses, 21-day habits, "fillers always hurt", "slower is always clearer", "reminders build habits", "caffeine dries the voice", "posture changes voice range".
+- Myths we reject: accent removal, AI accent conversion, "neutral accent", 7-38-55, power poses, 21-day habits, "fillers always hurt", "slower is always clearer", "reminders build habits", "caffeine dries the voice", "posture changes voice range".
 - Traps: ASR word error rate as a score, LLM-as-judge, one-clip diagnosis, L1 guessing from small models, self-rating alone, benchmark bias (Mandarin, read speech).
 
 ## 8. Known conflicts and open decisions
