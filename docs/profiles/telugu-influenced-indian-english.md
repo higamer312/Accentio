@@ -2,7 +2,7 @@
 
 For people whose main or only spoken language is English, and whose accent was shaped by Telugu-speaking family and other Indian English speakers. It adapts the [general training plan](../training-plan.md).
 
-**Two cautions.** Indian English is a full variety of English, so the features below are differences, not mistakes. And almost no research covers this exact group: the studies are small and mostly test people who also speak Hindi, Tamil or Telugu. Treat each feature as something to check in a recording, not as a diagnosis. Grades are explained in the [research guide](../research/README.md#evidence-grades).
+**Two cautions.** Indian English is a full variety of English, so the features below are differences, not mistakes. And little research tests Telugu speakers alone: the studies are small, and most test speakers of several Indian languages together. For the wider evidence, including diaspora studies, training results and a multi-part plan, see the [Indian English and diaspora review](../research/17-indian-english-and-diaspora.md). Treat each feature as something to check in a recording, not as a diagnosis. Grades are explained in the [research guide](../research/README.md#evidence-grades).
 
 ## Can adults change the accent of their first language?
 
@@ -21,7 +21,7 @@ What this means: aim for a few features at a time, and spend real effort on usin
 
 | Order | Feature | What studies found | Why it may matter | Grade |
 |---|---|---|---|---|
-| 1 | **How stress is signalled** | American speakers made stressed syllables about 3 dB louder and gave them longer vowels. Indian English speakers, including Telugu speakers, barely did ([Wiltshire & Moon 2001](https://core.ac.uk/download/342061332.pdf)). In another study of six people, stressed syllables went *up* in pitch for Americans and *down* for Indian speakers ([Pickering & Wiltshire 2000](https://doi.org/10.1111/1467-971x.00167)) | Listeners from elsewhere may hear the stress in the wrong place. Neither study tested listeners | C |
+| 1 | **How stress is signalled** | American speakers made stressed syllables about 3 dB louder and gave them longer vowels. Indian English speakers, including Tamil and Telugu speakers, barely did ([Wiltshire & Moon 2003](https://doi.org/10.1111/1467-971X.00297)). In another study of six people, stressed syllables went *up* in pitch for Americans and *down* for Indian speakers ([Pickering & Wiltshire 2000](https://doi.org/10.1111/1467-971x.00167)) | Listeners from elsewhere may hear the stress in the wrong place. Neither study tested listeners | C |
 | 2 | **Which syllable is stressed** | Misplaced stress makes English words harder to recognise, and some shifts hurt more than others ([Ghosh & Levis 2021](https://doi.org/10.3389/fcomm.2021.628780), since corrected; the correction was not reviewed) | Directly affects understanding | B |
 | 3 | **Too many stressed words** | Gujarati and Tamil speakers of English stressed many more words per sentence than Americans would ([Wiltshire & Harnsberger 2006](https://doi.org/10.1111/j.0083-2919.2006.00448.x)) | The key word can get lost | C |
 | 4 | **V and W** | Hindi speakers were near chance at naming American V and W, even after 12 years on average in the US ([Grover et al. 2021](https://doi.org/10.1075/jslp.20033.gro)). Telugu speakers were not tested | Many word pairs depend on it. Living among speakers did not fix it, so train it directly | C |
@@ -81,6 +81,14 @@ Touch the ridge just behind your top teeth with the tip of your tongue, flat rat
 | **End of 8** | **Retest** and choose what to keep | | |
 
 If the first recording shows no problem with a feature, skip it.
+
+## Happiness with your voice
+
+Hear "better" in your own terms. Pick the goal you want (clearer in your accent, a second accent on demand, a steadier voice) and write down what would tell you that you reached it.
+
+- **No direct evidence yet.** No study measures satisfaction with a chosen accent change for Indian English speakers. Voice-training studies in other groups raise voice self-concept and self-reported voice quality, but they did not test accent change. Details are in the [review](../research/17-indian-english-and-diaspora.md).
+- **Track it on its own (design choice).** Once a month, rate three things from 1 to 7: "I am satisfied with how my voice sounds"; "My voice sounds close to the voice I want"; "I feel confident in the situations I care about". Keep these apart from listener scores.
+- **Check with a listener too.** Feeling better is a real result, but it does not prove that strangers understand you more. Use the listener check below as well.
 
 ## Fair testing
 
