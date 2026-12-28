@@ -31,7 +31,7 @@ This page records what did **not** work: searches that found no usable evidence,
 | 21 | Whether "accent modification" claims make an app a regulated medical device | Not researched | Get advice before making health-adjacent claims | [02](02-voice-and-speech-therapy.md) |
 | 22 | A randomised trial with blinded listeners of accent training for Indian English speakers | Not found. Best direct study: single-case training with 4 Hindi-speaking men | Use general training effect sizes; treat Indian-specific gains as grade C | [17](17-indian-english-and-diaspora.md) |
 | 23 | A peer-reviewed acoustic study of Indian American English (second generation) | Not found. Closest: perception studies with South Asian faces, and UK and other diaspora sociophonetics | Treat Indian American targets as extrapolation; ask the user | [17](17-indian-english-and-diaspora.md) |
-| 24 | A study of satisfaction with a chosen accent change ("happiness with voice") in Indian or diaspora speakers | Not found. Nearby: voice self-concept and self-reported voice quality after voice training in teachers | Measure satisfaction directly as a design choice; do not call it validated | [17](17-indian-english-and-diaspora.md) |
+| 24 | A study of satisfaction with a chosen accent change ("happiness with voice") in Indian or diaspora speakers | Not found. Nearby: voice quality, awareness of voice use and self-reported voice after voice training in teachers; voice self-concept was measured but not reported as improved | Measure satisfaction directly as a design choice; do not call it validated | [17](17-indian-english-and-diaspora.md) |
 | 25 | A controlled evaluation of "neutral accent" or call-centre accent training in India | Not found; industry claims are not tested | Treat "neutral accent" as a marketing label; do not use it as a target | [17](17-indian-english-and-diaspora.md), [Cowie 2007](https://doi.org/10.1111/j.1467-971X.2007.00511.x) |
 | 26 | A training study for Telugu-influenced English speakers alone | Not found. Telugu speakers took part in acoustic studies only | Apply the Telugu profile targets as grade C and check each in a recording | [17](17-indian-english-and-diaspora.md) |
 
@@ -73,7 +73,7 @@ This page records what did **not** work: searches that found no usable evidence,
 8. **Listener bias in testing.** In a Florida study, listeners understood the same recordings less well when shown a South Asian face; in Montreal they did not. Some difficulty lives in the listener.
 9. **"Clear speech" slowing.** Clear speech often slows down; trained talkers kept much of the benefit at a normal rate. Do not make "slow" the goal.
 10. **Grades can drift.** Do not upgrade an `[abs]` or `[2nd]` claim to "strong" because it is repeated in several summaries.
-11. **One listener or one accent group as the judge.** Indian listeners understood real Indian voices better than a US voice (95% vs 83%); Chinese trainees understood Indian English worst of three South Asian varieties; visible South Asian faces lowered ratings for all varieties. Use several listener groups and sound-only tests ([17](17-indian-english-and-diaspora.md)).
+11. **One listener or one accent group as the judge.** Indian listeners understood real Indian voices better than a US voice (95% vs 83%); Chinese trainees understood Indian English worst of three South Asian varieties; visible South Asian faces lowered ratings for all varieties in a Florida sample, but not in Montreal. Use several listener groups, more than one location and sound-only tests ([17](17-indian-english-and-diaspora.md)).
 
 ## 4. Contradictions between sources (unresolved)
 
@@ -141,7 +141,7 @@ This page records what did **not** work: searches that found no usable evidence,
 | First-language profiles beyond the two existing ones | Two profiles exist ([Telugu-influenced Indian English](../profiles/telugu-influenced-indian-english.md), [Spanish-influenced English](../profiles/spanish-influenced-english.md)). Other first languages have none yet | [08](08-comprehensibility-and-l1-features.md) |
 | Indian-specific training evidence | No randomised trial with blinded listeners; best study has 4 Hindi speakers; healthcare programmes are uncontrolled | [17](17-indian-english-and-diaspora.md) |
 | Indian American English; Canada, Australia and the Gulf | No acoustic studies found | [17](17-indian-english-and-diaspora.md) |
-| Satisfaction with a chosen voice or accent change | No direct study found; voice self-concept is the closest measured idea | [17](17-indian-english-and-diaspora.md) |
+| Satisfaction with a chosen voice or accent change | No direct study found; voice self-concept, awareness of voice use and voice quality were measured after voice training | [17](17-indian-english-and-diaspora.md) |
 | Scoring stability across devices and accents | Not measured | [04](04-speech-technology.md), [voice-sample-plans.md](../voice-sample-plans.md) |
 | Whether a personal plan beats a standard plan | No comparison found | [voice-sample-plans.md](../voice-sample-plans.md) |
 | Self-recording without coaching; gamification in language apps | Little good evidence | [03](03-presentation-and-habits.md) |
