@@ -1,0 +1,59 @@
+import 'fake-indexeddb/auto';
+import type { Answer, Session } from '@accentio/core';
+import { beforeEach, expect, test } from 'vitest';
+import { Store } from '../src/store.ts';
+
+let store: Store;
+let n = 0;
+beforeEach(() => { store = new Store(`test-${n++}`); });
+
+const session = (id: string, startedAt: string, extra: Partial<Session> = {}): Session =>
+  ({ id, startedAt, contrastId: 'v-w', minutes: 12, step: 'stress', done: false, resting: false, ...extra });
+const answer = (word: string): Answer =>
+  ({ trial: { contrastId: 'v-w', word, foil: 'x', side: 'a', voice: 'v', level: 1 }, correct: true, at: '2027-01-01T08:00:00Z' });
+
+test('offers an unfinished session again, but not an old or finished one', async () => {
+  await store.saveSession(session('a', '2027-01-01T08:00:00Z'));
+  expect((await store.openSession(new Date('2027-01-01T10:00:00Z')))?.step).toBe('stress');
+  expect(await store.openSession(new Date('2027-01-02T10:00:00Z'))).toBeNull();
+  await store.saveSession(session('a', '2027-01-01T08:00:00Z', { done: true }));
+  expect(await store.openSession(new Date('2027-01-01T10:00:00Z'))).toBeNull();
+});
+test('sorts by real time, not by the text of the date', async () => {
+  await store.saveSession(session('later', '2027-01-01T09:00:00+00:00'));
+  await store.saveSession(session('earlier', '2027-01-01T12:00:00+05:30'));
+  expect((await store.sessions()).map((s) => s.id)).toEqual(['earlier', 'later']);
+});
+test('keeps answers in the order given', async () => {
+  for (const w of ['vest', 'vine', 'vet']) await store.addAnswer(answer(w));
+  expect((await store.answers('v-w')).map((a) => a.trial.word)).toEqual(['vest', 'vine', 'vet']);
+  expect(await store.answers('l-r')).toEqual([]);
+});
+test('a backup restores everything, recordings included', async () => {
+  await store.saveSession(session('a', '2027-01-01T08:00:00Z'));
+  await store.addAnswer(answer('vest'));
+  await store.addProbe({ contrastId: 'v-w', correct: 22, total: 24, at: '2027-01-01T08:10:00Z' });
+  await store.addCheck({ id: 'c', at: '2027-01-01T09:00:00Z', set: 1, correct: 30, total: 36, ease: 7 });
+  const bytes = Uint8Array.from({ length: 20000 }, (_, i) => i % 256);
+  await store.saveRecording({ id: 'r', kind: 'talk', label: 'Test', at: '2027-01-01T08:12:00Z', blob: new Blob([bytes], { type: 'audio/mp4' }) });
+
+  const other = new Store(`test-${n++}`);
+  await other.importAll(await store.exportAll());
+  expect(await other.sessions()).toEqual(await store.sessions());
+  expect(await other.answers('v-w')).toEqual(await store.answers('v-w'));
+  expect(await other.probes('v-w')).toEqual(await store.probes('v-w'));
+  expect(await other.checks()).toEqual(await store.checks());
+  const [r] = await other.recordings();
+  expect(r!.blob.type).toBe('audio/mp4');
+  expect(new Uint8Array(await r!.blob.arrayBuffer())).toEqual(bytes);
+});
+test.each([
+  ['not JSON', 'hello'],
+  ['another app', '{"app":"other"}'],
+  ['missing tables', '{"app":"accentio","version":1}'],
+  ['a damaged row', '{"app":"accentio","version":1,"sessions":[{"noId":1}],"answers":[],"probes":[],"recordings":[],"checks":[]}'],
+])('a bad backup (%s) changes nothing', async (_name, text) => {
+  await store.saveSession(session('a', '2027-01-01T08:00:00Z'));
+  await expect(store.importAll(new Blob([text]))).rejects.toThrow();
+  expect(await store.sessions()).toHaveLength(1);
+});
