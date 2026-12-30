@@ -31,7 +31,8 @@ The build order comes from the [app design](docs/superpowers/specs/2026-12-28-ac
 - [ ] Two people check the computer voices by ear ([how](tools/voices/README.md#ear-check)).
 - [ ] Try a full session on a real iPhone and a real Android phone.
 - [x] Put the site online with GitHub Pages: [the practice app](https://higamer312.github.io/Accentio/) and [the document library](https://higamer312.github.io/Accentio/library/) with every Markdown file as a web page.
-- [ ] Recording with local analysis: pitch range, speech rate, pauses, volume.
+- [x] Recording with local analysis: pitch range, pace and pauses, plus a filler count by ear ([how, and how accurate](docs/measurements.md)).
+- [ ] Check those measurements on free talk, on a phone, and with the target accents.
 - [ ] Phoneme-level scoring from the free pipeline (forced alignment + GOP-style scoring).
 - [ ] "First session" voice check: pick 2 priority targets from the learner's L1 prior and the sample.
 - [ ] AI coach chat with a provider adapter: OpenRouter, OpenAI-compatible key, and CLI bridges. Skill or MCP server for the user's own tools.

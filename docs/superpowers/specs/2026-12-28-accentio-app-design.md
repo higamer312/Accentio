@@ -36,7 +36,7 @@ Each phase works by itself, gets its own plan, and has a gate before the next.
 | Phase | What it adds | Gate to move on |
 |---|---|---|
 | **1. Practice website** | Listening trainer, guided speaking, recorder, listener check, progress | Someone uses it for 10 sessions in two weeks, and the made-up voices pass a human ear check |
-| **2. Measurements** | Pace, pauses and pitch range on the device. Transcript with a filler count | Two recordings from the same day differ less than the changes we want to show |
+| **2. Measurements** | Pace, pauses and pitch range on the device. The learner counts fillers by ear ([why](../../measurements.md)). The transcript moves to phase 3 | Two recordings from the same day differ less than the changes we want to show |
 | **3. AI coach** | Skill and MCP server for the four tools. Then keys, OpenRouter and local models in the website | The coach never states a number it was not given, in a fixed set of test conversations |
 | **4. Sound flags** | A local model suggests sounds to work on. The learner confirms each one | At least 66% of flags match what human listeners marked, with speakers of the target accent |
 | **5. Open release** | More accent profiles, contributor guide for exercises, packaged install | Someone who did not build it completes a week unaided |
