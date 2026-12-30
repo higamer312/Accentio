@@ -43,7 +43,6 @@ Machine-readable facts: [docs/research/key-facts.json](docs/research/key-facts.j
 | `docs/synthesis.md` | Graded conclusions (A–D) |
 | `docs/training-plan.md` | 8-week, 12-minute daily plan |
 | `docs/voice-sample-plans.md` | What a plan from voice samples can do |
-| `docs/measurements.md` | How the app measures a talk, and how accurate it is |
 | `docs/profiles/` | Accent profiles: Telugu-influenced Indian English; Spanish-influenced English |
 | `docs/research/00`–`05` | Executive summary; topic evidence tables |
 | `docs/research/06`–`13` | Focused guides and product blueprint |
@@ -52,7 +51,7 @@ Machine-readable facts: [docs/research/key-facts.json](docs/research/key-facts.j
 | `docs/research/key-facts.json` | Machine-readable facts |
 | `docs/research/references.bib` | BibTeX |
 | `apps/web`, `packages/`, `tools/voices` | Practice website, its rules and content, clip maker |
-| `tools/site` | Builds the document library (Markdown to HTML) published on GitHub Pages |
+| `tools/site` | Builds the document library (Markdown to HTML) published on GitHub Pages; tests are in `tools/site/test` |
 | `ROADMAP.md` | Phases and open questions |
 | `CONTRIBUTING.md` | How people can help |
 | `.github/ISSUE_TEMPLATE/add-a-study.yml` | "Add a study" issue form |
