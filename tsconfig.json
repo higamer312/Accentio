@@ -2,8 +2,8 @@
   "compilerOptions": {
     "target": "ES2022", "module": "ESNext", "moduleResolution": "bundler",
     "lib": ["ES2023", "DOM", "DOM.Iterable"], "types": ["node", "vite/client"],
-    "jsx": "react-jsx", "strict": true, "noUncheckedIndexedAccess": true,
+    "jsx": "react-jsx", "strict": true, "noUncheckedIndexedAccess": true, "allowJs": true,
     "resolveJsonModule": true, "allowImportingTsExtensions": true, "noEmit": true, "skipLibCheck": true
   },
-  "include": ["packages/*/src", "packages/*/test", "apps/web/src", "apps/web/test", "apps/web/e2e", "apps/web/*.ts", "*.ts"]
+  "include": ["packages/*/src", "packages/*/test", "apps/web/src", "apps/web/test", "apps/web/e2e", "apps/web/*.ts", "tools/site", "*.ts"]
 }
