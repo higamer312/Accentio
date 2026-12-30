@@ -14,7 +14,7 @@ The coach answers questions, gives you a line to repeat, and suggests exercises 
 | A model on your computer | Ollama, LM Studio or a similar tool | Nobody |
 | Another service | An address that works like OpenAI's, and its key | Your account there |
 
-A Claude or ChatGPT chat subscription does not include an API key. Using a subscription through your own tools (Claude Code, Codex, OpenCode, Antigravity) is planned as a separate step.
+A Claude or ChatGPT chat subscription does not include an API key. To use a subscription, run [the coach inside your own tool](coach-in-your-tools.md): Claude Code, Codex, OpenCode or Antigravity.
 
 With a Claude key, the app also turns on Anthropic's fallback: if a safety filter declines a question, another Claude model answers in the same call.
 

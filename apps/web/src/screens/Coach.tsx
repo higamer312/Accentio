@@ -1,25 +1,18 @@
-import { askCoach, brief, type CoachData, type CoachReply, type Exercise, needsDoctor } from '@accentio/core';
+import { askCoach, brief, catalogue, type CoachData, type CoachReply, type Exercise, needsDoctor } from '@accentio/core';
 import { useEffect, useRef, useState } from 'react';
 import { play } from '../audio/player.ts';
 import { type Connection, ConnectionError, finishOpenRouter, savedConnection, saveConnection, send, SERVICES } from '../coach/connection.ts';
-import { contrastById, contrasts, speaking, stressClip } from '../content.ts';
+import { content, gather } from '../coach/data.ts';
+import { type Helper, helper, shareResults } from '../coach/helper.ts';
+import { contrastById, stressClip } from '../content.ts';
 import type { ChatLine, Profile, Store } from '../store.ts';
 import { Connect } from './Connect.tsx';
 import { Line, playLine } from './Say.tsx';
 import { RecordButton, useRecorder, WARNING_SIGNS } from './shared.tsx';
 
-const content = { contrasts, stressWords: speaking.stressWords, keyWordSentences: speaking.keyWordSentences };
 const STARTERS = ['What should I work on today?', 'Give me something to repeat.', 'Help me practise for a presentation.'];
 
-async function gather(store: Store): Promise<CoachData> {
-  return {
-    profile: await store.profile(), sessions: await store.sessions(), talks: await store.talks(), checks: await store.checks(),
-    listening: await Promise.all(contrasts.map(async (c) => (
-      { contrastId: c.id, answers: await store.answers(c.id), probes: await store.probes(c.id) }))),
-  };
-}
-
-export function Coach({ store, onSession, onCheck }: { store: Store; onSession: (contrastId: string) => void; onCheck: () => void }) {
+export function Coach({ store, asked, onSession, onCheck }: { store: Store; asked?: string; onSession: (contrastId: string) => void; onCheck: () => void }) {
   const [connection, setConnection] = useState<Connection | null>(savedConnection);
   const [settings, setSettings] = useState(false);
   const [lines, setLines] = useState<ChatLine[]>([]);
@@ -28,11 +21,13 @@ export function Coach({ store, onSession, onCheck }: { store: Store; onSession: 
   const [busy, setBusy] = useState(false);
   const [problem, setProblem] = useState('');
   const [warning, setWarning] = useState<'emergency' | 'doctor' | null>(null);
+  const [tools, setTools] = useState<Helper | null>(null);
   const end = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     void store.chat().then(setLines);
     void gather(store).then(setData);
+    void helper().then(setTools);
     finishOpenRouter().then((c) => {
       if (!c) return;
       saveConnection(c, false);
@@ -74,11 +69,24 @@ export function Coach({ store, onSession, onCheck }: { store: Store; onSession: 
     }
   };
 
+  const fromTools = catalogue(content).find((e) => e.id === asked);
+  const top = (
+    <>
+      {fromTools && <><h2>From your coach</h2><Suggested key={fromTools.id} exercise={fromTools} onSession={onSession} onCheck={onCheck} /></>}
+      {tools && <p className="small">The coding tools on this computer can read your results here, but not your recordings.</p>}
+    </>
+  );
+  const about = data && (
+    <About store={store} profile={data.profile} onSaved={() => { void gather(store).then(setData); void shareResults(store); }} />
+  );
+
   if (!connection || settings) {
     return (
       <>
         <h1>Coach</h1>
         <p className="lead">Ask what to work on, get a line to repeat, or plan a talk.</p>
+        {top}
+        {tools && about}
         {problem && <p className="note" role="alert">{problem}</p>}
         <Connect current={connection} onDone={(c) => { setConnection(c); setSettings(false); setProblem(''); }} />
       </>
@@ -87,11 +95,12 @@ export function Coach({ store, onSession, onCheck }: { store: Store; onSession: 
   return (
     <>
       <h1>Coach</h1>
+      {top}
       <p className="small">
         {SERVICES[connection.service].pays}, with {connection.model}.{' '}
         <button className="link" onClick={() => setSettings(true)}>Change</button>
       </p>
-      {data && <About store={store} profile={data.profile} onSaved={() => void gather(store).then(setData)} />}
+      {about}
       <details className="why">
         <summary>What the coach is told</summary>
         {data && <pre className="facts-sent">{brief(data, content)}</pre>}

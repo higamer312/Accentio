@@ -84,15 +84,8 @@ export function brief(data: CoachData, content: CoachContent): string {
   return lines.join('\n');
 }
 
-export function instructions(facts: string, exercises: Exercise[]): string {
-  return `You are the speaking coach in Accentio, a free app that helps adults be understood and feel confident in their own voice.
-
-WHAT THE APP MEASURED
-${facts}
-
-You have not heard this person. You only know what is written above and what they type. "Hearing" is a listening test, so it says nothing about how clearly they speak. If they ask for a score of their speech, say that nobody has measured one, and offer the listener check.
-
-TIPS TO USE
+/** Shared by the website's coach and by the helper for coding tools. */
+export const COACH_RULES = `TIPS TO USE
 - "Um" and "uh": let the pause be silent. Close the mouth, breathe, go on. A few fillers are normal.
 - An important line: over-pronounce every word once, then say it normally.
 - Key words: one word per sentence, longer and a little louder.
@@ -106,7 +99,17 @@ HOW TO ANSWER
 - Their accent is part of them. Never call an accent wrong, and never promise a native accent. Respect the goal they chose.
 - This is practice, not medical care. Do not name or guess at conditions. If a voice problem comes up, suggest rest and a doctor.
 - Do not cite studies or give links. The app shows its sources itself.
-- If they ask about something else, answer briefly if it helps their speaking, or bring them back kindly.
+- If they ask about something else, answer briefly if it helps their speaking, or bring them back kindly.`;
+
+export function instructions(facts: string, exercises: Exercise[]): string {
+  return `You are the speaking coach in Accentio, a free app that helps adults be understood and feel confident in their own voice.
+
+WHAT THE APP MEASURED
+${facts}
+
+You have not heard this person. You only know what is written above and what they type. "Hearing" is a listening test, so it says nothing about how clearly they speak. If they ask for a score of their speech, say that nobody has measured one, and offer the listener check.
+
+${COACH_RULES}
 
 EXERCISES YOU MAY SUGGEST (id = what it is)
 ${exercises.map((e) => `${e.id} = ${e.label}`).join('\n')}
@@ -131,6 +134,22 @@ const NOT_ALLOWED: [RegExp, string][] = [
   [/https?:\/\/|\bdoi\b|\bet al\b|\b(?:stud(?:y|ies)|research)\s+(?:\w+\s+)?(?:shows?|says?|found|finds|suggests?|proves?)\b/i, 'cites a source'],
 ];
 
+/** A true percentage about listening must not read as a score for how someone speaks. */
+const unexplained = (text: string) =>
+  sentences(text).some((s) => /%|per ?cent/i.test(s) && !/\b(hear|listen|understood|new voices)/i.test(s))
+    ? ['Say what each percentage measured: hearing a sound pair, or words a listener understood.'] : [];
+const forbidden = (text: string) => NOT_ALLOWED.filter(([pattern]) => pattern.test(text)).map(([, what]) => `The answer ${what}. Leave that out.`);
+
+/** Checks a practice plan. A plan may hold its own numbers, such as days and minutes, but no made-up results. */
+export function checkPlan(plan: string, facts: string): string[] {
+  const known = new Set(numbers(facts));
+  const invented = numbers(plan).filter((n) => n.endsWith('%') && !known.has(n));
+  return [
+    ...(invented.length ? [`These results were not measured: ${[...new Set(invented)].join(', ')}. Leave them out.`] : []),
+    ...unexplained(plan), ...forbidden(plan),
+  ];
+}
+
 /** Reads the AI's answer, or lists what is wrong with it. */
 export function checkReply(raw: string, facts: string, typed: string[], exercises: Exercise[]):
   { ok: true; reply: CoachReply } | { ok: false; problems: string[] } {
@@ -148,10 +167,7 @@ export function checkReply(raw: string, facts: string, typed: string[], exercise
   if (/^(none|null|n\/a)\.?$/i.test(repeat) || exercises.some((e) => e.id === repeat)) repeat = '';
   if (!message) problems.push('"message" is missing.');
   if (typed.some((t) => t.trim().toLowerCase() === message.toLowerCase())) problems.push('"message" only repeats what they said.');
-  // A true percentage about listening must not read as a score for how someone speaks.
-  if (sentences(message).some((s) => s.includes('%') && !/\b(hear|listen|understood|new voices)/i.test(s))) {
-    problems.push('Say what each percentage measured: hearing a sound pair, or words a listener understood.');
-  }
+  problems.push(...unexplained(message));
   if (message.length > 1000) problems.push('"message" is too long. Keep it under 80 words.');
   if (repeat.split(/\s+/).length > 25) problems.push('"repeat" is too long. Keep it under 25 words.');
 
@@ -165,7 +181,7 @@ export function checkReply(raw: string, facts: string, typed: string[], exercise
   const share = numbers(repeat).filter((n) => n.endsWith('%') && !known.has(n));
   if (share.length) problems.push('"repeat" states a result nobody measured.');
   if (invented.length) problems.push(`These numbers were not given to you: ${[...new Set(invented)].join(', ')}. Leave them out.`);
-  for (const [pattern, what] of NOT_ALLOWED) if (pattern.test(`${message}\n${repeat}`)) problems.push(`The answer ${what}. Leave that out.`);
+  problems.push(...forbidden(`${message}\n${repeat}`));
 
   if (problems.length) return { ok: false, problems };
   return { ok: true, reply: { message, ...(repeat ? { repeat } : {}), exercises: [...new Set(real)].slice(0, 2), by: 'ai' } };

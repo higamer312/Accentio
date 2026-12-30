@@ -12,7 +12,7 @@ Read [AGENTS.md](../AGENTS.md) first. It holds the non-negotiables. This file gi
 - **Three layers:** **Clarity** (core: stress, rhythm, high-impact sounds, fluency), **Presence** (pitch variation, loudness variation, pace, fillers, pausing), **Voice** (warm-up, pitch floor, resonance, hydration, sleep).
 - **Training engine:** a 10–15 minute daily session: multi-voice listening training (HVPT) → speaking drill with explicit feedback → short unscripted talk. Spaced practice over 4–6 week blocks.
 - **Plan from voice samples:** realistic for prioritisation, not diagnosis. Prosody and fluency first; phoneme scoring second (free local pipeline); human listeners for the real test.
-- **AI coach:** built with API keys, OpenRouter and OpenAI-compatible URLs, local models included; Skill + MCP for the user's own tools is next. Scores come from audio analysis; the LLM only explains and picks drills. Every reply ends with one concrete thing to repeat. The session works without an LLM.
+- **AI coach:** built with API keys, OpenRouter and OpenAI-compatible URLs, local models included; and a Skill + MCP helper for the user's own tools ([setup](coach-in-your-tools.md)). Scores come from audio analysis; the LLM only explains and picks drills. Every reply ends with one concrete thing to repeat. The session works without an LLM.
 - **Where the value is:** honest evidence labels, intelligibility-first targets, accent kept, privacy, and use of the AI the user already pays for.
 
 ## 2. Reading paths by task

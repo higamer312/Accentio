@@ -45,6 +45,7 @@ Machine-readable facts: [docs/research/key-facts.json](docs/research/key-facts.j
 | `docs/voice-sample-plans.md` | What a plan from voice samples can do |
 | `docs/measurements.md` | How the app measures a talk, and how accurate it is |
 | `docs/coach.md` | What the AI coach is told, and how the app checks its answers |
+| `docs/coach-in-your-tools.md` | Setting up the coach in Claude Code, Codex, OpenCode or Antigravity |
 | `docs/profiles/` | Accent profiles: Telugu-influenced Indian English; Spanish-influenced English |
 | `docs/research/00`–`05` | Executive summary; topic evidence tables |
 | `docs/research/06`–`13` | Focused guides and product blueprint |
@@ -52,6 +53,8 @@ Machine-readable facts: [docs/research/key-facts.json](docs/research/key-facts.j
 | `docs/research/citation-checks.md` | How far key sources were checked |
 | `docs/research/key-facts.json` | Machine-readable facts |
 | `docs/research/references.bib` | BibTeX |
+| `apps/helper` | MCP server for coding tools. Its setup files are `.mcp.json`, `.codex/config.toml`, `opencode.json`, `.agents/mcp_config.json` |
+| `.agents/skills`, `.claude/skills` | The coach skill. Keep both copies the same |
 | `apps/web`, `packages/`, `tools/voices` | Practice website, its rules and content, clip maker |
 | `tools/site` | Builds the document library (Markdown to HTML) published on GitHub Pages |
 | `ROADMAP.md` | Phases and open questions |

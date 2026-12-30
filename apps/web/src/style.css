@@ -114,3 +114,4 @@ th { font-size: .9375rem; color: var(--soft); font-weight: 550; }
 .facts-sent { white-space: pre-wrap; font: inherit; font-size: .9375rem; background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: .8rem 1rem; }
 code { overflow-wrap: anywhere; }
 @media (max-width: 420px) { .bar nav { gap: .6rem; } .bar nav button, .bar nav a { font-size: .9375rem; } }
+.plan { white-space: pre-wrap; overflow-wrap: anywhere; }

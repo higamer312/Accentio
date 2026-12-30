@@ -1,0 +1,3 @@
+[mcp_servers.accentio]
+command = "node"
+args = ["apps/helper/src/main.ts"]

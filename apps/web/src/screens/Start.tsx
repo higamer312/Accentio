@@ -1,6 +1,7 @@
 import type { Minutes, Session } from '@accentio/core';
 import { useEffect, useState } from 'react';
 import { unlockSound } from '../audio/player.ts';
+import { type Helper, helper } from '../coach/helper.ts';
 import { contrastById, contrasts } from '../content.ts';
 import type { Store } from '../store.ts';
 import { newId, WARNING_SIGNS } from './shared.tsx';
@@ -10,6 +11,7 @@ export function Start({ store, suggested, onBegin }: { store: Store; suggested?:
   const [contrastId, setContrastId] = useState(suggested ?? contrasts[0]!.id);
   const [minutes, setMinutes] = useState<Minutes>(12);
   const [sore, setSore] = useState(false);
+  const [tools, setTools] = useState<Helper | null>(null);
 
   useEffect(() => {
     void store.openSession().then(setOpen);
@@ -17,6 +19,7 @@ export function Start({ store, suggested, onBegin }: { store: Store; suggested?:
       const last = all.at(-1);
       if (last) { if (!suggested) setContrastId(last.contrastId); setMinutes(last.minutes); }
     });
+    void helper().then(setTools);
   }, [store, suggested]);
 
   const begin = (s: Session) => { unlockSound(); onBegin(s); };
@@ -31,6 +34,13 @@ export function Start({ store, suggested, onBegin }: { store: Store; suggested?:
           <h2>You stopped part way</h2>
           <p>{contrastById(open.contrastId).title}, at the “{open.step}” step.</p>
           <button className="main" onClick={() => begin(open)}>Carry on</button>
+        </section>
+      )}
+
+      {tools?.plan && (
+        <section className="card">
+          <h2>Your plan</h2>
+          <p className="plan">{tools.plan.text}</p>
         </section>
       )}
 
@@ -75,7 +85,7 @@ export function Start({ store, suggested, onBegin }: { store: Store; suggested?:
         <button className={open ? '' : 'main'} type="submit">{open ? 'Start a new session' : 'Start'}</button>
       </form>
       <p className="small">
-        No account. Everything stays in this browser. This is speaking practice, not medical treatment.
+        No account. {tools ? 'Everything stays on this computer. Your coding tools can read your results, and send them to their AI.' : 'Everything stays in this browser.'} This is speaking practice, not medical treatment.
       </p>
     </>
   );
