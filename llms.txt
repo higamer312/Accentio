@@ -1,6 +1,6 @@
 # Accentio
 
-> Accentio is an open-source, science-backed speech trainer. It helps adults become easier to understand and more confident in their own voice. Status: first version of the practice website (28 December 2026); no AI coach or automatic speech score yet. Agents: follow AGENTS.md first. Evidence labels such as [abs] (abstract only), [2nd] (secondary source), "Design choice" and "Not verified" are part of the evidence and must not be removed.
+> Accentio is an open-source, science-backed speech trainer. It helps adults become easier to understand and more confident in their own voice. Status: first version of the practice website (28 December 2026); an optional AI coach since 30 December 2026 (docs/coach.md); no automatic speech score yet. Agents: follow AGENTS.md first. Evidence labels such as [abs] (abstract only), [2nd] (secondary source), "Design choice" and "Not verified" are part of the evidence and must not be removed.
 
 Online: practice app at <https://higamer312.github.io/Accentio/>; document library at <https://higamer312.github.io/Accentio/library/> (every Markdown file as a web page).
 

@@ -40,6 +40,9 @@ test('a backup restores everything, recordings included', async () => {
   const bytes = Uint8Array.from({ length: 20000 }, (_, i) => i % 256);
   await store.saveRecording({ id: 'r', kind: 'talk', label: 'Test', at: '2027-01-01T08:12:00Z', blob: new Blob([bytes], { type: 'audio/mp4' }) });
 
+  await store.saveProfile({ goal: 'Clear talks', about: '' });
+  await store.saveChat([{ role: 'user', text: 'Hi' }]);
+
   const other = new Store(`test-${n++}`);
   await other.importAll(await store.exportAll());
   expect(await other.sessions()).toEqual(await store.sessions());
@@ -47,6 +50,8 @@ test('a backup restores everything, recordings included', async () => {
   expect(await other.probes('v-w')).toEqual(await store.probes('v-w'));
   expect(await other.checks()).toEqual(await store.checks());
   expect(await other.talks()).toEqual([talk]);
+  expect(await other.profile()).toEqual({ goal: 'Clear talks', about: '' });
+  expect(await other.chat()).toEqual([{ role: 'user', text: 'Hi' }]);
   const [r] = await other.recordings();
   expect(r!.blob.type).toBe('audio/mp4');
   expect(new Uint8Array(await r!.blob.arrayBuffer())).toEqual(bytes);
@@ -65,6 +70,7 @@ test('results saved by the first version of the site are kept', async () => {
   const now = new Store(name);
   expect(await now.sessions()).toHaveLength(1);
   expect(await now.talks()).toEqual([]);
+  expect(await now.chat()).toEqual([]);
 });
 test('a backup from the first version still restores', async () => {
   await store.importAll(new Blob([JSON.stringify({

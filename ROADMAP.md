@@ -35,7 +35,8 @@ The build order comes from the [app design](docs/superpowers/specs/2026-12-28-ac
 - [ ] Check those measurements on free talk, on a phone, and with the target accents.
 - [ ] Phoneme-level scoring from the free pipeline (forced alignment + GOP-style scoring).
 - [ ] "First session" voice check: pick 2 priority targets from the learner's L1 prior and the sample.
-- [ ] AI coach chat with a provider adapter: OpenRouter, OpenAI-compatible key, and CLI bridges. Skill or MCP server for the user's own tools.
+- [x] AI coach chat with the user's own API key, OpenRouter or a local model ([how it works](docs/coach.md)).
+- [ ] The coach inside the user's own tools (Claude Code, Codex, OpenCode, Antigravity): Skill and MCP server.
 - [x] Local-first storage; no account required for solo use.
 - [ ] Honest progress report: comprehensibility targets, not an "accent score".
 

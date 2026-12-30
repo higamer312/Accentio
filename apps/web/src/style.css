@@ -104,3 +104,13 @@ th { font-size: .9375rem; color: var(--soft); font-weight: 550; }
 .measures small { display: block; font-weight: 400; color: var(--soft); }
 .tap { width: 100%; min-height: 7rem; font-size: 1.5rem; border-radius: 20px; touch-action: manipulation; }
 .tap b { margin-left: .5rem; }
+.field textarea, .field select { display: block; width: 100%; font: inherit; color: inherit; background: var(--card); border: 1.5px solid var(--line); border-radius: 10px; padding: .65rem .8rem; margin-top: .25rem; min-height: 48px; resize: vertical; }
+.link { background: none; border: 0; padding: 0; min-height: 0; color: var(--green); text-decoration: underline; font-weight: 400; }
+.chat { margin: 1.25rem 0; }
+.mine { width: fit-content; max-width: 85%; margin-left: auto; background: var(--green); color: var(--on-green); border-radius: 18px 18px 4px 18px; padding: .6rem 1rem; white-space: pre-wrap; overflow-wrap: anywhere; }
+.theirs { margin: 1rem 0 1.5rem; }
+.theirs > p { white-space: pre-wrap; overflow-wrap: anywhere; }
+.theirs .say { margin: .25rem 0 1rem; font-size: 1.375rem; }
+.facts-sent { white-space: pre-wrap; font: inherit; font-size: .9375rem; background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: .8rem 1rem; }
+code { overflow-wrap: anywhere; }
+@media (max-width: 420px) { .bar nav { gap: .6rem; } .bar nav button, .bar nav a { font-size: .9375rem; } }

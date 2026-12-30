@@ -2,7 +2,7 @@
 
 **Accentio is an open-source, science-backed speech trainer.** It helps adults become easier to understand and more confident in their own voice. It gives a short daily practice plan, pronunciation tests, and an AI speech coach that tells you what to repeat.
 
-> **Status: first version of the practice website (28 December 2026).** It trains two sound pairs (V/W and L/R), word stress and short talks. After a talk it shows your pace, pauses and pitch range ([how accurate this is](docs/measurements.md)). There is no AI coach and no automatic speech score yet. The voices still need a [check by human listeners](tools/voices/README.md#ear-check). For the evidence behind it, start with the [executive summary](docs/research/00-executive-summary.md) or the [evidence synthesis](docs/synthesis.md).
+> **Status: first version of the practice website (28 December 2026).** It trains two sound pairs (V/W and L/R), word stress and short talks. After a talk it shows your pace, pauses and pitch range ([how accurate this is](docs/measurements.md)). An optional [AI coach](docs/coach.md) answers questions and suggests exercises, using your own API key, OpenRouter or a model on your computer. There is no automatic speech score yet. The voices still need a [check by human listeners](tools/voices/README.md#ear-check). For the evidence behind it, start with the [executive summary](docs/research/00-executive-summary.md) or the [evidence synthesis](docs/synthesis.md).
 
 ## Try it
 

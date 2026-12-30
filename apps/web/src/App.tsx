@@ -1,6 +1,8 @@
 import { advance, type Session } from '@accentio/core';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { stopSound } from './audio/player.ts';
+import { returningFromOpenRouter } from './coach/connection.ts';
+import { Coach } from './screens/Coach.tsx';
 import { EarCheck } from './screens/EarCheck.tsx';
 import { ListenerCheck } from './screens/ListenerCheck.tsx';
 import { Practice } from './screens/Practice.tsx';
@@ -9,11 +11,12 @@ import { Start } from './screens/Start.tsx';
 import { Store } from './store.ts';
 
 const store = new Store();
-type View = 'start' | 'practice' | 'check' | 'progress' | 'ear-check';
+type View = 'start' | 'practice' | 'check' | 'progress' | 'ear-check' | 'coach';
 
 export function App() {
-  const [view, setView] = useState<View>(location.hash === '#ear-check' ? 'ear-check' : 'start');
+  const [view, setView] = useState<View>(returningFromOpenRouter() ? 'coach' : location.hash === '#ear-check' ? 'ear-check' : 'start');
   const [session, setSession] = useState<Session | null>(null);
+  const [suggested, setSuggested] = useState<string>();
   const main = useRef<HTMLElement>(null);
 
   const go = useCallback((next: View) => {
@@ -41,14 +44,15 @@ export function App() {
         </button>
         {view !== 'practice' && (
           <nav>
-            <a href="./library/">Library</a>
+            <button aria-current={view === 'coach' ? 'page' : undefined} onClick={() => go('coach')}>Coach</button>
             <button aria-current={view === 'check' ? 'page' : undefined} onClick={() => go('check')}>Listener check</button>
             <button aria-current={view === 'progress' ? 'page' : undefined} onClick={() => go('progress')}>Progress</button>
+            <a href="./library/">Library</a>
           </nav>
         )}
       </header>
       <main ref={main} tabIndex={-1}>
-        {view === 'start' && <Start store={store} onBegin={begin} />}
+        {view === 'start' && <Start store={store} suggested={suggested} onBegin={begin} />}
         {view === 'practice' && session && (
           <Practice
             store={store}
@@ -59,6 +63,9 @@ export function App() {
             }}
             onLeave={() => go('start')}
           />
+        )}
+        {view === 'coach' && (
+          <Coach store={store} onCheck={() => go('check')} onSession={(id) => { setSuggested(id); go('start'); }} />
         )}
         {view === 'check' && <ListenerCheck store={store} />}
         {view === 'ear-check' && <EarCheck />}

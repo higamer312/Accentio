@@ -12,7 +12,7 @@ Read [AGENTS.md](../AGENTS.md) first. It holds the non-negotiables. This file gi
 - **Three layers:** **Clarity** (core: stress, rhythm, high-impact sounds, fluency), **Presence** (pitch variation, loudness variation, pace, fillers, pausing), **Voice** (warm-up, pitch floor, resonance, hydration, sleep).
 - **Training engine:** a 10–15 minute daily session: multi-voice listening training (HVPT) → speaking drill with explicit feedback → short unscripted talk. Spaced practice over 4–6 week blocks.
 - **Plan from voice samples:** realistic for prioritisation, not diagnosis. Prosody and fluency first; phoneme scoring second (free local pipeline); human listeners for the real test.
-- **AI coach:** one adapter, four routes (API keys, OpenRouter, CLI bridge, OpenAI-compatible URL). Scores come from audio analysis; the LLM only explains and picks drills. Every reply ends with one concrete thing to repeat. The session works without an LLM.
+- **AI coach:** built with API keys, OpenRouter and OpenAI-compatible URLs, local models included; Skill + MCP for the user's own tools is next. Scores come from audio analysis; the LLM only explains and picks drills. Every reply ends with one concrete thing to repeat. The session works without an LLM.
 - **Where the value is:** honest evidence labels, intelligibility-first targets, accent kept, privacy, and use of the AI the user already pays for.
 
 ## 2. Reading paths by task
@@ -67,33 +67,29 @@ Full set, with JSON: [key-facts.json](research/key-facts.json). If this table an
 7. **Privacy.** Do not ask for or log recordings, keys or personal data in examples.
 8. **When the evidence is uncertain, say so.** "The evidence is mixed" is a valid and useful answer.
 
-## 5. The AI coach contract (proposed; refine before coding)
+## 5. The AI coach contract
 
-The LLM never creates scores. It receives: the learner profile (first language, goal, target listeners, targets), the computed scores and flagged errors, and the allowed drill list from a fixed, sourced catalogue.
+Built in [`packages/core/src/coach.ts`](../packages/core/src/coach.ts) and explained in [coach.md](coach.md). Code enforces it; the prompt only asks for it.
 
-It returns validated JSON like this:
+The LLM never creates scores. It receives the learner's goal, the measured results as text (`brief`), the recent chat, and the list of exercises it may suggest (`catalogue`). It returns JSON like this:
 
 ```json
 {
-  "message": "Your V sounded like B in 6 of 10 words. Round your lips for W; touch your top teeth to your lower lip for V.",
-  "repeat": "Say: 'We have very wet vests' three times, slowly.",
-  "drills": [
-    {"type": "listen", "target": "v-w", "trials": 20},
-    {"type": "speak", "target": "v-w", "items": ["vest", "west", "vine", "wine"], "feedback": "summary"}
-  ],
-  "next_target": "v-w"
+  "message": "Start with W. Round your lips before you say it.",
+  "repeat": "We went west last winter.",
+  "exercises": ["session:v-w"]
 }
 ```
 
 Rules:
 
-- Always end with **one concrete thing to repeat**.
-- Use the computed numbers only; never invent them.
-- Never diagnose; never promise a native accent; never say an accent is wrong.
-- Short reply. One or two priorities. No lists of ten corrections.
-- If the user describes red-flag symptoms (hoarseness over 3–4 weeks, trouble breathing or swallowing, coughing blood, neck lump, sudden slurred speech), stop coaching and advise a clinician, urgent for the last signs.
+- End with **one concrete thing to do or repeat**. One priority at a time, under 80 words.
+- Use only numbers it was given or the user typed. `checkReply` refuses any other.
+- Suggest only exercises from the list, at most two.
+- Never diagnose; never promise a native accent; never say an accent is wrong; never cite a source.
+- `needsDoctor` looks for red-flag symptoms (hoarseness over 3–4 weeks, trouble breathing or swallowing, coughing blood, neck lump, sudden slurred speech) before any AI call. If it finds one, the app advises a clinician and sends nothing.
 - If a provider fails or no model is configured, the session still works without AI.
-- Say which plan or key pays for the call ("Uses your Claude plan through your local Claude Code" / "Billed to your API key" / "Free OpenRouter model").
+- Say which account pays for the call.
 
 ## 6. How evidence is labelled in this repo
 

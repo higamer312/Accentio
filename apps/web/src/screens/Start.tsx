@@ -5,9 +5,9 @@ import { contrastById, contrasts } from '../content.ts';
 import type { Store } from '../store.ts';
 import { newId, WARNING_SIGNS } from './shared.tsx';
 
-export function Start({ store, onBegin }: { store: Store; onBegin: (s: Session) => void }) {
+export function Start({ store, suggested, onBegin }: { store: Store; suggested?: string; onBegin: (s: Session) => void }) {
   const [open, setOpen] = useState<Session | null>(null);
-  const [contrastId, setContrastId] = useState(contrasts[0]!.id);
+  const [contrastId, setContrastId] = useState(suggested ?? contrasts[0]!.id);
   const [minutes, setMinutes] = useState<Minutes>(12);
   const [sore, setSore] = useState(false);
 
@@ -15,9 +15,9 @@ export function Start({ store, onBegin }: { store: Store; onBegin: (s: Session) 
     void store.openSession().then(setOpen);
     void store.sessions().then((all) => {
       const last = all.at(-1);
-      if (last) { setContrastId(last.contrastId); setMinutes(last.minutes); }
+      if (last) { if (!suggested) setContrastId(last.contrastId); setMinutes(last.minutes); }
     });
-  }, [store]);
+  }, [store, suggested]);
 
   const begin = (s: Session) => { unlockSound(); onBegin(s); };
 

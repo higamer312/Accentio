@@ -4,7 +4,7 @@ This file tells any AI assistant (Claude Code, Codex, OpenCode, Antigravity, or 
 
 ## What this repo is
 
-Accentio is an open-source, science-backed speech trainer. It helps adults become easier to understand and more confident in their own voice. **Status: first version of the practice website, 28 December 2026.** There is no AI coach and no automatic speech score yet. Do not start a new phase unless the user asks for it.
+Accentio is an open-source, science-backed speech trainer. It helps adults become easier to understand and more confident in their own voice. **Status: first version of the practice website, 28 December 2026.** An optional AI coach was added on 30 December 2026 ([docs/coach.md](docs/coach.md)). There is no automatic speech score yet. Do not start a new phase unless the user asks for it.
 
 ## Read in this order
 
@@ -44,6 +44,7 @@ Machine-readable facts: [docs/research/key-facts.json](docs/research/key-facts.j
 | `docs/training-plan.md` | 8-week, 12-minute daily plan |
 | `docs/voice-sample-plans.md` | What a plan from voice samples can do |
 | `docs/measurements.md` | How the app measures a talk, and how accurate it is |
+| `docs/coach.md` | What the AI coach is told, and how the app checks its answers |
 | `docs/profiles/` | Accent profiles: Telugu-influenced Indian English; Spanish-influenced English |
 | `docs/research/00`–`05` | Executive summary; topic evidence tables |
 | `docs/research/06`–`13` | Focused guides and product blueprint |
@@ -97,6 +98,7 @@ Machine-readable facts: [docs/research/key-facts.json](docs/research/key-facts.j
 - First research pass is complete. 97 DOIs in the topic files were resolved, and 33 more were checked for the Indian English review ([file 17](docs/research/17-indian-english-and-diaspora.md)). Key sources were checked; plans, two accent profiles and the Indian English and diaspora review were drafted.
 - The practice website (phase 1) is in `apps/web`, with its rules in `packages/core` and its words and clips in `packages/content`. Run `npm test`, `npm run typecheck` and `npm run e2e` before you commit code.
 - The site is online: <https://higamer312.github.io/Accentio/> (practice app) and <https://higamer312.github.io/Accentio/library/> (document library: every Markdown file as a web page). `npm run build` builds both.
+- The AI coach's rules are in `packages/core/src/coach.ts`. Change them only with a test in `packages/core/test/coach.test.ts`.
 - The computer voices have not had their [ear check](tools/voices/README.md#ear-check) yet.
 - Open decisions: v1 first languages; HVPT voice bank; app stack; licence (MIT vs Apache-2.0); AI architecture order; how much Presence/Voice is in v1; content licence. See [docs/decisions.md](docs/decisions.md).
 - Likely next steps: confirm v1 languages, write the content spec, try the training plan by hand, then build the MVP.

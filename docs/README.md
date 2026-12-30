@@ -66,7 +66,7 @@ Keep the label that a file uses when you quote it. Do not merge labels across fi
 
 ## Status and warnings
 
-- Research and first practice website, as of 28 December 2026. The website is in `apps/web`. There is no AI coach and no automatic speech score yet.
+- Research and first practice website, as of 28 December 2026. The website is in `apps/web`. It has an optional [AI coach](coach.md) since 30 December 2026. There is no automatic speech score yet.
 - Many claims rest on abstracts or secondary sources. They are marked `[abs]` or `[2nd]`. Check the full text before putting a number in product text.
 - AI provider terms, prices and tool licences change. Re-check before coding or publishing.
 - This is not medical advice. See the red flags in [synthesis.md](synthesis.md#why-a-voice-sometimes-gets-deeper) and [research/02-voice-and-speech-therapy.md](research/02-voice-and-speech-therapy.md).
