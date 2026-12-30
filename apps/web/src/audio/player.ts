@@ -37,14 +37,14 @@ export function stopSound(): void {
   stopCurrent?.();
 }
 
-async function playBytes(load: Promise<ArrayBuffer>, withNoise: boolean): Promise<void> {
+async function playBytes(load: Promise<ArrayBuffer>, withNoise: boolean): Promise<boolean> {
   const request = ++latest;
   const ctx = audio();
   await ctx.resume();
   const buffer = await ctx.decodeAudioData(await load);
-  if (request !== latest) return; // A newer sound was asked for while this one loaded.
+  if (request !== latest) return false; // A newer sound was asked for while this one loaded.
   stopCurrent?.();
-  await new Promise<void>((resolve) => {
+  return new Promise<boolean>((resolve) => {
     const voice = ctx.createBufferSource();
     voice.buffer = buffer;
     voice.connect(ctx.destination);
@@ -56,21 +56,29 @@ async function playBytes(load: Promise<ArrayBuffer>, withNoise: boolean): Promis
       hiss.connect(gain).connect(ctx.destination);
       nodes.push(hiss);
     }
-    const end = () => {
+    const end = (whole: boolean) => {
       if (stopCurrent === stop) stopCurrent = undefined;
-      resolve();
+      resolve(whole);
     };
-    const stop = () => { for (const n of nodes) n.stop(); end(); };
+    const stop = () => { for (const n of nodes) n.stop(); end(false); };
     stopCurrent = stop;
-    voice.onended = end;
+    voice.onended = () => end(true);
     for (const n of nodes) n.start();
   });
+}
+
+/** The sound as plain numbers, at the rate the measurements were tested at. */
+export async function samplesOf(blob: Blob): Promise<{ samples: Float32Array; rate: number }> {
+  const rate = 16_000;
+  const buffer = await new OfflineAudioContext(1, 1, rate).decodeAudioData(await blob.arrayBuffer());
+  return { samples: buffer.getChannelData(0), rate };
 }
 
 /** Resolves when the clip ends or another sound replaces it. */
 export async function play(url: string, options: { noise?: boolean } = {}): Promise<void> {
   await playBytes(fetchClip(url), options.noise ?? false);
 }
-export async function playBlob(blob: Blob): Promise<void> {
-  await playBytes(blob.arrayBuffer(), false);
+/** Resolves to true if it played to the end. */
+export function playBlob(blob: Blob): Promise<boolean> {
+  return playBytes(blob.arrayBuffer(), false);
 }

@@ -1,4 +1,5 @@
 import 'fake-indexeddb/auto';
+import { openDB } from 'idb';
 import type { Answer, Session } from '@accentio/core';
 import { beforeEach, expect, test } from 'vitest';
 import { Store } from '../src/store.ts';
@@ -34,6 +35,8 @@ test('a backup restores everything, recordings included', async () => {
   await store.addAnswer(answer('vest'));
   await store.addProbe({ contrastId: 'v-w', correct: 22, total: 24, at: '2027-01-01T08:10:00Z' });
   await store.addCheck({ id: 'c', at: '2027-01-01T09:00:00Z', set: 1, correct: 30, total: 36, ease: 7 });
+  const talk = { id: 't', at: '2027-01-01T08:11:00Z', fillers: 3, measures: { seconds: 40, pace: 3.5, pauses: [{ start: 2, seconds: 0.4 }], pitch: 120, pitchRange: 7 } };
+  await store.saveTalk(talk);
   const bytes = Uint8Array.from({ length: 20000 }, (_, i) => i % 256);
   await store.saveRecording({ id: 'r', kind: 'talk', label: 'Test', at: '2027-01-01T08:12:00Z', blob: new Blob([bytes], { type: 'audio/mp4' }) });
 
@@ -43,9 +46,31 @@ test('a backup restores everything, recordings included', async () => {
   expect(await other.answers('v-w')).toEqual(await store.answers('v-w'));
   expect(await other.probes('v-w')).toEqual(await store.probes('v-w'));
   expect(await other.checks()).toEqual(await store.checks());
+  expect(await other.talks()).toEqual([talk]);
   const [r] = await other.recordings();
   expect(r!.blob.type).toBe('audio/mp4');
   expect(new Uint8Array(await r!.blob.arrayBuffer())).toEqual(bytes);
+});
+test('results saved by the first version of the site are kept', async () => {
+  const name = `test-${n++}`;
+  const old = await openDB(name, 1, {
+    upgrade(db) {
+      for (const t of ['sessions', 'recordings', 'checks']) db.createObjectStore(t, { keyPath: 'id' });
+      db.createObjectStore('probes', { keyPath: 'at' });
+      db.createObjectStore('answers', { autoIncrement: true }).createIndex('contrast', 'trial.contrastId');
+    },
+  });
+  await old.put('sessions', session('a', '2027-01-01T08:00:00Z'));
+  old.close();
+  const now = new Store(name);
+  expect(await now.sessions()).toHaveLength(1);
+  expect(await now.talks()).toEqual([]);
+});
+test('a backup from the first version still restores', async () => {
+  await store.importAll(new Blob([JSON.stringify({
+    app: 'accentio', version: 1, sessions: [session('a', '2027-01-01T08:00:00Z')], answers: [], probes: [], recordings: [], checks: [],
+  })]));
+  expect(await store.sessions()).toHaveLength(1);
 });
 test.each([
   ['not JSON', 'hello'],
