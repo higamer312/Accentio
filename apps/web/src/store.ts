@@ -1,4 +1,4 @@
-import { type Answer, canResume, type Probe, type Session } from '@accentio/core';
+import { type Answer, canResume, type Probe, type Session, type Talk } from '@accentio/core';
 import { type DBSchema, type IDBPDatabase, openDB } from 'idb';
 
 export interface ProbeResult extends Probe { contrastId: string; at: string }
@@ -11,8 +11,9 @@ interface Schema extends DBSchema {
   probes: { key: string; value: ProbeResult };
   recordings: { key: string; value: Recording };
   checks: { key: string; value: ListenerCheck };
+  talks: { key: string; value: Talk };
 }
-const TABLES = ['sessions', 'answers', 'probes', 'recordings', 'checks'] as const;
+const TABLES = ['sessions', 'answers', 'probes', 'recordings', 'checks', 'talks'] as const;
 const byTime = <T>(key: (x: T) => string) => (a: T, b: T) => Date.parse(key(a)) - Date.parse(key(b));
 
 const toBase64 = async (blob: Blob) => {
@@ -28,8 +29,10 @@ export class Store {
   private db: Promise<IDBPDatabase<Schema>>;
 
   constructor(name = 'accentio') {
-    this.db = openDB<Schema>(name, 1, {
-      upgrade(db) {
+    this.db = openDB<Schema>(name, 2, {
+      upgrade(db, from) {
+        if (from < 2) db.createObjectStore('talks', { keyPath: 'id' });
+        if (from >= 1) return;
         db.createObjectStore('sessions', { keyPath: 'id' });
         db.createObjectStore('answers', { autoIncrement: true }).createIndex('contrast', 'trial.contrastId');
         db.createObjectStore('probes', { keyPath: 'at' });
@@ -58,6 +61,9 @@ export class Store {
   async addCheck(c: ListenerCheck) { await (await this.db).put('checks', c); }
   async checks() { return (await (await this.db).getAll('checks')).sort(byTime((c) => c.at)); }
 
+  async saveTalk(t: Talk) { await (await this.db).put('talks', t); }
+  async talks() { return (await (await this.db).getAll('talks')).sort(byTime((t) => t.at)); }
+
   async exportAll(): Promise<Blob> {
     const db = await this.db;
     const out: Record<string, unknown> = { app: 'accentio', version: 1 };
@@ -72,6 +78,7 @@ export class Store {
     let data: Record<string, any>;
     try {
       data = JSON.parse(await file.text());
+      data.talks ??= []; // Backups from before talks were measured.
       if (data.app !== 'accentio' || data.version !== 1 || TABLES.some((t) => !Array.isArray(data[t]))) throw 0;
       data.recordings = data.recordings.map(({ data: text, type, ...rest }: any) => ({ ...rest, blob: fromBase64(text, type) }));
     } catch {

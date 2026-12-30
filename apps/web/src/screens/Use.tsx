@@ -2,6 +2,7 @@ import type { Contrast } from '@accentio/core';
 import { useEffect, useState } from 'react';
 import { speaking } from '../content.ts';
 import type { StepProps } from './Practice.tsx';
+import { TalkReport } from './TalkReport.tsx';
 import { newId, RecordButton, TimeLeft, useRecorder, useTimer, Why } from './shared.tsx';
 
 export function Use({ store, contrast, minutes, onNext }: StepProps & { contrast: Contrast }) {
@@ -22,7 +23,8 @@ export function Use({ store, contrast, minutes, onNext }: StepProps & { contrast
       <RecordButton rec={rec} label="Start talking" />
       {rec.blob && (
         <>
-          <p>Listen back. Choose one thing to keep and one thing to change.</p>
+          <TalkReport store={store} blob={rec.blob} />
+          <p>Choose one thing to keep and one thing to change.</p>
           <div className="row">
             <button disabled={kept === 'yes'} onClick={() => void keep()}>{kept === 'yes' ? 'Saved on this device' : 'Save this recording'}</button>
           </div>

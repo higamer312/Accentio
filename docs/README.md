@@ -36,6 +36,7 @@ This folder holds what we know about accent, speech, voice, practice and AI. The
 | [research/key-facts.json](research/key-facts.json) | Headline numbers in machine-readable JSON |
 | [research/references.bib](research/references.bib) | BibTeX entries |
 | [synthesis.md](synthesis.md) | Graded conclusions from the topic tables (A–D grades) |
+| [measurements.md](measurements.md) | How the app measures pace, pauses and pitch range, and how accurate it is |
 | [training-plan.md](training-plan.md) | 8-week, 12-minute daily plan that works without an app |
 | [voice-sample-plans.md](voice-sample-plans.md) | What a plan from voice samples can and cannot do |
 | [profiles/telugu-influenced-indian-english.md](profiles/telugu-influenced-indian-english.md) | Accent profile: Telugu-influenced Indian English |

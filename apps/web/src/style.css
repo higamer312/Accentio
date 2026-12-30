@@ -92,7 +92,15 @@ mark { background: var(--amber-soft); color: inherit; border-radius: .3em; paddi
 .card .facts dd { font-size: 1.375rem; }
 table { width: 100%; border-collapse: collapse; }
 th, td { text-align: left; padding: .55rem .5rem .55rem 0; border-bottom: 1px solid var(--line); }
+td:first-child { white-space: nowrap; }
 th { font-size: .9375rem; color: var(--soft); font-weight: 550; }
 .plainlist { padding-left: 1.25rem; }
 .plainlist li { margin: .5rem 0; }
 .leave { margin-top: 2rem; }
+.measures { margin: 0; }
+.measures div { display: flex; justify-content: space-between; gap: 1rem; padding: .55rem 0; border-bottom: 1px solid var(--line); }
+.measures dt { color: var(--soft); }
+.measures dd { margin: 0; font-weight: 600; text-align: right; }
+.measures small { display: block; font-weight: 400; color: var(--soft); }
+.tap { width: 100%; min-height: 7rem; font-size: 1.5rem; border-radius: 20px; touch-action: manipulation; }
+.tap b { margin-left: .5rem; }

@@ -1,4 +1,4 @@
-import { type Answer, isLearned, levelFrom, type Session } from '@accentio/core';
+import { type Answer, fillersPerMinute, isLearned, levelFrom, type Session, type Talk, valueOf } from '@accentio/core';
 import { useCallback, useEffect, useState } from 'react';
 import { playBlob } from '../audio/player.ts';
 import { contrastById, contrastClips, contrasts } from '../content.ts';
@@ -7,7 +7,7 @@ import type { ListenerCheck, ProbeResult, Recording, Store } from '../store.ts';
 import { day, percent } from './shared.tsx';
 
 interface Data {
-  sessions: Session[]; checks: ListenerCheck[]; recordings: Recording[];
+  sessions: Session[]; checks: ListenerCheck[]; recordings: Recording[]; talks: Talk[];
   listening: { id: string; answers: Answer[]; probes: ProbeResult[] }[];
 }
 
@@ -18,6 +18,7 @@ export function Progress({ store }: { store: Store }) {
   const load = useCallback(async () => {
     setData({
       sessions: await store.sessions(), checks: await store.checks(), recordings: await store.recordings(),
+      talks: await store.talks(),
       listening: await Promise.all(contrasts.map(async (c) =>
         ({ id: c.id, answers: await store.answers(c.id), probes: await store.probes(c.id) }))),
     });
@@ -55,6 +56,27 @@ export function Progress({ store }: { store: Store }) {
           </section>
         );
       })}
+
+      <h2>Talks</h2>
+      {data.talks.length ? (
+        <>
+          <table>
+            <thead><tr><th>Date</th><th>Syllables a second</th><th>Pauses a minute</th><th>Pitch range</th><th>Fillers a minute</th></tr></thead>
+            <tbody>
+              {data.talks.slice(-10).reverse().map((t) => (
+                <tr key={t.id}>
+                  <td>{day(t.at)}</td>
+                  <td>{valueOf('pace', t.measures).toFixed(1)}</td>
+                  <td>{Math.round(valueOf('pauses', t.measures))}</td>
+                  <td>{Math.round(valueOf('pitchRange', t.measures))}</td>
+                  <td>{fillersPerMinute(t)?.toFixed(1) ?? '–'}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+          <p className="small">Pitch range is in semitones. These describe a talk. They are not scores, and more is not always better.</p>
+        </>
+      ) : <p>Talk for 20 seconds or more in “Use it” to see your pace, pauses and pitch range here.</p>}
 
       <h2>Sessions</h2>
       {finished.length ? (

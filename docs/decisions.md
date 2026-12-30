@@ -25,8 +25,9 @@ Short records of decisions that shape Accentio. **Decided** means we act on it. 
 | D19 | Default branch on GitHub: `main` | Decided | Set on 28 December 2026. Earlier default was `claude/project-thread-ua5ml7` |
 | D20 | Do not delete dead ends; keep `docs/research/16-dead-ends-and-gaps.md` | Decided | Stops repeated searches and stops myths returning |
 | D21 | AI agent entry points: `AGENTS.md`, `CLAUDE.md` (imports it), `llms.txt`, `docs/AI_GUIDE.md` | Decided | The user asked for maximum AI understandability |
-| D22 | Build order: practice website, measurements, AI coach (Skill + MCP, then keys), sound flags, open release | **Practice website first: decided** on 28 December 2026. Later phases: proposed | See the [app design](superpowers/specs/2026-12-28-accentio-app-design.md). Would settle D7 and D15, and choose defaults for D13, D14 and D16 |
+| D22 | Build order: practice website, measurements, AI coach (Skill + MCP, then keys), sound flags, open release | **Practice website first: decided** on 28 December 2026. Measurements: started on 30 December 2026. Later phases: proposed | See the [app design](superpowers/specs/2026-12-28-accentio-app-design.md). Would settle D7 and D15, and choose defaults for D13, D14 and D16 |
 | D23 | "Happiness with voice" means satisfaction with a chosen voice or accent change (moving toward the voice the speaker wants), not accepting stigma or pleasing listeners. Measure it separately from listener scores | Decided (28 December 2026) | The user's definition. No direct study was found for Indian or diaspora speakers; nearby voice-training evidence is in [17](research/17-indian-english-and-diaspora.md) |
+| D24 | The learner counts fillers by ear. The app does not count them, and phase 2 has no transcript | Decided by the builder on 30 December 2026; easy to change | Whisper base.en missed 10 of 20 fillers in a small test, and noticing them yourself is the method that was studied. See [measurements](measurements.md) |
 
 ## How to add a decision
 
