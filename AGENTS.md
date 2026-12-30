@@ -56,7 +56,7 @@ Machine-readable facts: [docs/research/key-facts.json](docs/research/key-facts.j
 | `apps/helper` | MCP server for coding tools. Its setup files are `.mcp.json`, `.codex/config.toml`, `opencode.json`, `.agents/mcp_config.json` |
 | `.agents/skills`, `.claude/skills` | The coach skill. Keep both copies the same |
 | `apps/web`, `packages/`, `tools/voices` | Practice website, its rules and content, clip maker |
-| `tools/site` | Builds the document library (Markdown to HTML) published on GitHub Pages |
+| `tools/site` | Builds the document library (Markdown to HTML) published on GitHub Pages; tests are in `tools/site/test` |
 | `ROADMAP.md` | Phases and open questions |
 | `CONTRIBUTING.md` | How people can help |
 | `.github/ISSUE_TEMPLATE/add-a-study.yml` | "Add a study" issue form |

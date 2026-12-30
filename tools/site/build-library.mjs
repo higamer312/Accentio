@@ -3,6 +3,7 @@
 // Every Markdown file in the repo becomes a page in apps/web/dist/library.
 // Relative links between pages keep working; links to other repo files open on GitHub.
 // Run it through the root build: npm run build (web app first, then this script).
+// Tests import buildLibrary() from here and build into a temporary folder.
 
 import fs from 'node:fs';
 import path from 'node:path';
@@ -10,9 +11,7 @@ import { fileURLToPath } from 'node:url';
 import { renderDocument } from './markdown.mjs';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
-const ROOT = path.resolve(HERE, '../..');
-const WEB_DIST = path.join(ROOT, 'apps/web/dist');
-const OUT = path.join(WEB_DIST, 'library');
+export const ROOT = path.resolve(HERE, '../..');
 const REPO = 'https://github.com/higamer312/Accentio';
 const BLOB = `${REPO}/blob/main/`;
 const TREE = `${REPO}/tree/main/`;
@@ -24,24 +23,21 @@ const SKIP_DIRS = new Set(['node_modules', '.git', 'dist', 'build', 'out', 'test
 const toPosix = (p) => p.split(path.sep).join('/');
 const escapeHtml = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
-function findMarkdown(dir, found = []) {
-  for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
-    if (SKIP_DIRS.has(entry.name)) continue;
-    const full = path.join(dir, entry.name);
-    if (entry.isDirectory()) findMarkdown(full, found);
-    else if (entry.name.endsWith('.md')) found.push(toPosix(path.relative(ROOT, full)));
-  }
-  return found;
+// Lists every Markdown file under a folder, relative to it, sorted.
+function findMarkdown(root = ROOT) {
+  const found = [];
+  const walk = (dir) => {
+    for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+      // Folders such as .agents hold instructions for tools, not documents, and GitHub Pages may leave them out.
+      if (SKIP_DIRS.has(entry.name) || (entry.isDirectory() && entry.name.startsWith('.'))) continue;
+      const full = path.join(dir, entry.name);
+      if (entry.isDirectory()) walk(full);
+      else if (entry.name.endsWith('.md')) found.push(toPosix(path.relative(root, full)));
+    }
+  };
+  walk(root);
+  return found.sort();
 }
-
-// 1. Read every Markdown file and collect its title and first line.
-const files = findMarkdown(ROOT).sort();
-const pages = files.map((rel) => {
-  const md = fs.readFileSync(path.join(ROOT, rel), 'utf8');
-  const { title, description } = renderDocument(md);
-  return { rel, outRel: rel.replace(/\.md$/, '.html'), md, title: title || path.posix.basename(rel, '.md'), description };
-});
-const pageByRel = new Map(pages.map((p) => [p.rel, p]));
 
 // 2. Navigation groups. Files not listed here are added to "More documents".
 const EXTRA_FILES = {
@@ -92,15 +88,17 @@ const GROUPS = [
   ] },
 ];
 
-const listed = new Set(GROUPS.flatMap((g) => g.items.map((i) => (typeof i === 'string' ? i : i.file))));
-const extra = pages.filter((p) => !listed.has(p.rel)).map((p) => p.rel);
-if (extra.length) GROUPS.push({ title: 'More documents', items: extra });
-
-const copied = new Set(Object.keys(EXTRA_FILES));
-const problems = [];
+function buildGroups(pages) {
+  const groups = GROUPS.map((group) => ({ title: group.title, items: [...group.items] }));
+  const listed = new Set(groups.flatMap((g) => g.items.map((i) => (typeof i === 'string' ? i : i.file))));
+  const extra = pages.filter((p) => !listed.has(p.rel)).map((p) => p.rel);
+  if (extra.length) groups.push({ title: 'More documents', items: extra });
+  return groups;
+}
 
 // 3. Turn a Markdown link into a link that works inside the library.
-function rewriteLink(href, page, isImage = false) {
+function rewriteLink(href, page, isImage, ctx) {
+  const { root, pageByRel, copied, problems } = ctx;
   if (!href || /^[a-z][a-z0-9+.-]*:/i.test(href) || href.startsWith('//')) return href;
   const hashAt = href.indexOf('#');
   const raw = hashAt >= 0 ? href.slice(0, hashAt) : href;
@@ -118,7 +116,7 @@ function rewriteLink(href, page, isImage = false) {
   if (pageByRel.has(target)) {
     return path.posix.relative(pageDir, pageByRel.get(target).outRel) + hash;
   }
-  const abs = path.join(ROOT, target);
+  const abs = path.join(root, target);
   if (target.startsWith('..') || !fs.existsSync(abs)) {
     problems.push(`${page.rel}: link not found: ${href}`);
     return hash || '#';
@@ -134,8 +132,8 @@ function rewriteLink(href, page, isImage = false) {
 }
 
 // 4. Shared page frame.
-function sidebarHtml(page, pageDir) {
-  return GROUPS.map((group) => {
+function sidebarHtml(page, pageDir, pageByRel, groups) {
+  return groups.map((group) => {
     const items = group.items.map((item) => {
       const rel = typeof item === 'string' ? item : item.file;
       const target = pageByRel.get(rel);
@@ -148,7 +146,7 @@ function sidebarHtml(page, pageDir) {
   }).join('');
 }
 
-function shell({ page = null, pageDir, title, description, body }) {
+function shell({ page = null, pageDir, title, description, body, pageByRel, groups }) {
   const up = path.posix.relative(pageDir, '.') || '.';
   const home = path.posix.normalize(`${up}/index.html`);
   const app = path.posix.normalize(`${up}/../index.html`);
@@ -172,7 +170,7 @@ function shell({ page = null, pageDir, title, description, body }) {
 <nav aria-label="Site"><a href="${escapeHtml(home)}">Library home</a><a href="${escapeHtml(app)}">Practice app</a><a href="${REPO}">GitHub</a></nav>
 </header>
 <div class="layout">
-<nav class="side" aria-label="Documents">${sidebarHtml(page, pageDir)}</nav>
+<nav class="side" aria-label="Documents">${sidebarHtml(page, pageDir, pageByRel, groups)}</nav>
 <main id="content" class="prose">${body}</main>
 </div>
 <footer class="foot">Accentio is open source (MIT licence). This library is built from the Markdown files on <a href="${REPO}">GitHub</a>.</footer>
@@ -181,41 +179,57 @@ function shell({ page = null, pageDir, title, description, body }) {
 `;
 }
 
-// 5. Write everything.
-fs.rmSync(OUT, { recursive: true, force: true });
-fs.mkdirSync(OUT, { recursive: true });
-
-let rendered = 0;
-for (const page of pages) {
-  const pageDir = path.posix.dirname(page.outRel);
-  const html = renderDocument(page.md, (href, isImage) => rewriteLink(href, page, isImage)).html;
-  const source = `${BLOB}${page.rel}`;
-  const body = `${html}
-<p class="docmeta">Source file: <a href="${source}">${escapeHtml(page.rel)}</a> on GitHub. Part of the Accentio Library.</p>`;
-  const out = shell({
-    page, pageDir,
-    title: `${page.title} — Accentio Library`,
-    description: page.description || 'Accentio document library.',
-    body,
+/**
+ * Builds the library from every Markdown file under `root` into `out`.
+ * @param {{ root?: string, out?: string }} [options]
+ * @returns {{ out: string, pages: { rel: string, outRel: string, md: string, title: string, description: string }[], copied: string[], problems: string[] }}
+ */
+export function buildLibrary({ root = ROOT, out = path.join(root, 'apps/web/dist/library') } = {}) {
+  // 1. Read every Markdown file and collect its title and first line.
+  const pages = findMarkdown(root).map((rel) => {
+    const md = fs.readFileSync(path.join(root, rel), 'utf8');
+    const { title, description } = renderDocument(md);
+    return { rel, outRel: rel.replace(/\.md$/, '.html'), md, title: title || path.posix.basename(rel, '.md'), description };
   });
-  const file = path.join(OUT, page.outRel);
-  fs.mkdirSync(path.dirname(file), { recursive: true });
-  fs.writeFileSync(file, out);
-  rendered += 1;
-}
+  const pageByRel = new Map(pages.map((p) => [p.rel, p]));
+  const groups = buildGroups(pages);
+  const copied = new Set(Object.keys(EXTRA_FILES));
+  const problems = [];
+  const ctx = { root, pageByRel, copied, problems };
 
-// Landing page for the library.
-function docList(group) {
-  return group.items.map((item) => {
-    const rel = typeof item === 'string' ? item : item.file;
-    const target = pageByRel.get(rel);
-    const title = target ? target.title : EXTRA_FILES[rel] ?? rel;
-    const href = target ? target.outRel : rel;
-    return `<li><a href="${escapeHtml(href)}">${escapeHtml(title)}</a><code>${escapeHtml(rel)}</code></li>`;
-  }).join('');
-}
+  // 5. Write everything.
+  fs.rmSync(out, { recursive: true, force: true });
+  fs.mkdirSync(out, { recursive: true });
 
-const landingBody = `<h1>Accentio Library</h1>
+  for (const page of pages) {
+    const pageDir = path.posix.dirname(page.outRel);
+    const html = renderDocument(page.md, (href, isImage) => rewriteLink(href, page, isImage, ctx)).html;
+    const source = `${BLOB}${page.rel}`;
+    const body = `${html}
+<p class="docmeta">Source file: <a href="${source}">${escapeHtml(page.rel)}</a> on GitHub. Part of the Accentio Library.</p>`;
+    const pageHtml = shell({
+      page, pageDir,
+      title: `${page.title} — Accentio Library`,
+      description: page.description || 'Accentio document library.',
+      body, pageByRel, groups,
+    });
+    const file = path.join(out, page.outRel);
+    fs.mkdirSync(path.dirname(file), { recursive: true });
+    fs.writeFileSync(file, pageHtml);
+  }
+
+  // Landing page for the library.
+  function docList(group) {
+    return group.items.map((item) => {
+      const rel = typeof item === 'string' ? item : item.file;
+      const target = pageByRel.get(rel);
+      const title = target ? target.title : EXTRA_FILES[rel] ?? rel;
+      const href = target ? target.outRel : rel;
+      return `<li><a href="${escapeHtml(href)}">${escapeHtml(title)}</a><code>${escapeHtml(rel)}</code></li>`;
+    }).join('');
+  }
+
+  const landingBody = `<h1>Accentio Library</h1>
 <p class="lead">The research, plans and profiles behind Accentio, on one site. Every document in the knowledge base is here as a web page.</p>
 <div class="cards">
 <a class="card" href="../index.html"><strong>Practice app</strong><span>Try the daily session: listen, say it, stress it, use it. 12 or 16 minutes.</span></a>
@@ -235,28 +249,35 @@ const landingBody = `<h1>Accentio Library</h1>
 <li><strong>Work with an AI agent (Claude, Codex, OpenCode, Antigravity):</strong> <a href="AGENTS.html">AGENTS.md</a>, <a href="docs/AI_GUIDE.html">AI guide</a>, <a href="docs/research/key-facts.json">key facts</a>.</li>
 </ul>
 <h2>All documents</h2>
-${GROUPS.map((g) => `<h3 class="section-title">${escapeHtml(g.title)}</h3><ul class="doclist">${docList(g)}</ul>`).join('\n')}`;
+${groups.map((g) => `<h3 class="section-title">${escapeHtml(g.title)}</h3><ul class="doclist">${docList(g)}</ul>`).join('\n')}`;
 
-fs.writeFileSync(path.join(OUT, 'index.html'), shell({
-  pageDir: '.',
-  title: 'Accentio Library — research, plans and profiles',
-  description: 'The research, plans and profiles behind Accentio, on one site.',
-  body: landingBody,
-}));
+  fs.writeFileSync(path.join(out, 'index.html'), shell({
+    pageDir: '.',
+    title: 'Accentio Library — research, plans and profiles',
+    description: 'The research, plans and profiles behind Accentio, on one site.',
+    body: landingBody, pageByRel, groups,
+  }));
 
-fs.copyFileSync(path.join(HERE, 'library.css'), path.join(OUT, 'style.css'));
+  fs.copyFileSync(path.join(HERE, 'library.css'), path.join(out, 'style.css'));
 
-for (const rel of copied) {
-  const from = path.join(ROOT, rel);
-  if (!fs.existsSync(from)) { problems.push(`missing file to copy: ${rel}`); continue; }
-  const to = path.join(OUT, rel);
-  fs.mkdirSync(path.dirname(to), { recursive: true });
-  fs.copyFileSync(from, to);
+  for (const rel of copied) {
+    const from = path.join(root, rel);
+    if (!fs.existsSync(from)) { problems.push(`missing file to copy: ${rel}`); continue; }
+    const to = path.join(out, rel);
+    fs.mkdirSync(path.dirname(to), { recursive: true });
+    fs.copyFileSync(from, to);
+  }
+
+  return { out, pages, copied: [...copied], problems };
 }
 
-if (problems.length) {
-  console.error('Library build problems:');
-  for (const p of problems) console.error(`  ${p}`);
-  process.exit(1);
+const invokedDirectly = Boolean(process.argv[1]) && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url);
+if (invokedDirectly) {
+  const { out, pages, copied, problems } = buildLibrary();
+  if (problems.length) {
+    console.error('Library build problems:');
+    for (const p of problems) console.error(`  ${p}`);
+    process.exit(1);
+  }
+  console.log(`Library: ${pages.length} pages and ${copied.length} files written to ${toPosix(path.relative(ROOT, out))}`);
 }
-console.log(`Library: ${rendered} pages and ${copied.size} files written to ${toPosix(path.relative(ROOT, OUT))}`);

@@ -76,6 +76,11 @@ function parseLinkLike(text, start) {
   return { label: text.slice(start + 1, j), url, end: k + 1 };
 }
 
+/**
+ * Renders inline Markdown (emphasis, code spans, links, images, autolinks).
+ * @param {string} text
+ * @param {(href: string, isImage?: boolean) => string} [rewrite]
+ */
 export function renderInline(text, rewrite = (href) => href) {
   let out = '';
   let i = 0;
@@ -383,7 +388,11 @@ function describe(md) {
   return { title, description };
 }
 
-// Renders one Markdown document. rewrite(href, isImage) can change each link target.
+/**
+ * Renders one Markdown document. rewrite(href, isImage) can change each link target.
+ * @param {string} md
+ * @param {(href: string, isImage?: boolean) => string} [rewrite]
+ */
 export function renderDocument(md, rewrite = (href) => href) {
   const context = { used: new Map(), rewrite };
   const html = parseBlocks(md.replace(/\r\n?/g, '\n').split('\n'), context);
