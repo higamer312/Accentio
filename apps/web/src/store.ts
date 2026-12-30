@@ -1,9 +1,13 @@
-import { type Answer, canResume, type Probe, type Session, type Talk } from '@accentio/core';
+import { type Answer, canResume, type CoachReply, type Probe, type Session, type Talk } from '@accentio/core';
 import { type DBSchema, type IDBPDatabase, openDB } from 'idb';
 
 export interface ProbeResult extends Probe { contrastId: string; at: string }
 export interface Recording { id: string; kind: 'talk' | 'check'; label: string; blob: Blob; at: string }
 export interface ListenerCheck { id: string; at: string; set: number; correct: number; total: number; ease: number }
+
+/** One line of the coach chat. `reply` holds the checked answer behind an assistant line. */
+export interface ChatLine { role: 'user' | 'assistant'; text: string; reply?: CoachReply }
+export interface Profile { goal: string; about: string }
 
 interface Schema extends DBSchema {
   sessions: { key: string; value: Session };
@@ -12,8 +16,9 @@ interface Schema extends DBSchema {
   recordings: { key: string; value: Recording };
   checks: { key: string; value: ListenerCheck };
   talks: { key: string; value: Talk };
+  coach: { key: string; value: ({ id: 'profile' } & Profile) | { id: 'chat'; lines: ChatLine[] } };
 }
-const TABLES = ['sessions', 'answers', 'probes', 'recordings', 'checks', 'talks'] as const;
+const TABLES = ['sessions', 'answers', 'probes', 'recordings', 'checks', 'talks', 'coach'] as const;
 const byTime = <T>(key: (x: T) => string) => (a: T, b: T) => Date.parse(key(a)) - Date.parse(key(b));
 
 const toBase64 = async (blob: Blob) => {
@@ -29,8 +34,9 @@ export class Store {
   private db: Promise<IDBPDatabase<Schema>>;
 
   constructor(name = 'accentio') {
-    this.db = openDB<Schema>(name, 2, {
+    this.db = openDB<Schema>(name, 3, {
       upgrade(db, from) {
+        if (from < 3) db.createObjectStore('coach', { keyPath: 'id' });
         if (from < 2) db.createObjectStore('talks', { keyPath: 'id' });
         if (from >= 1) return;
         db.createObjectStore('sessions', { keyPath: 'id' });
@@ -64,6 +70,17 @@ export class Store {
   async saveTalk(t: Talk) { await (await this.db).put('talks', t); }
   async talks() { return (await (await this.db).getAll('talks')).sort(byTime((t) => t.at)); }
 
+  async profile(): Promise<Profile> {
+    const row = await (await this.db).get('coach', 'profile');
+    return row?.id === 'profile' ? { goal: row.goal, about: row.about } : { goal: '', about: '' };
+  }
+  async saveProfile(p: Profile) { await (await this.db).put('coach', { id: 'profile', ...p }); }
+  async chat(): Promise<ChatLine[]> {
+    const row = await (await this.db).get('coach', 'chat');
+    return row?.id === 'chat' ? row.lines : [];
+  }
+  async saveChat(lines: ChatLine[]) { await (await this.db).put('coach', { id: 'chat', lines: lines.slice(-60) }); }
+
   async exportAll(): Promise<Blob> {
     const db = await this.db;
     const out: Record<string, unknown> = { app: 'accentio', version: 1 };
@@ -78,7 +95,9 @@ export class Store {
     let data: Record<string, any>;
     try {
       data = JSON.parse(await file.text());
-      data.talks ??= []; // Backups from before talks were measured.
+      // Backups from before these existed.
+      data.talks ??= [];
+      data.coach ??= [];
       if (data.app !== 'accentio' || data.version !== 1 || TABLES.some((t) => !Array.isArray(data[t]))) throw 0;
       data.recordings = data.recordings.map(({ data: text, type, ...rest }: any) => ({ ...rest, blob: fromBase64(text, type) }));
     } catch {

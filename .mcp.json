@@ -1,0 +1,5 @@
+{
+  "mcpServers": {
+    "accentio": { "type": "stdio", "command": "node", "args": ["apps/helper/src/main.ts"] }
+  }
+}

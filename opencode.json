@@ -1,0 +1,6 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "mcp": {
+    "accentio": { "type": "local", "command": ["node", "apps/helper/src/main.ts"], "enabled": true }
+  }
+}

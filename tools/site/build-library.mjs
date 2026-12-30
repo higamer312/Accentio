@@ -28,7 +28,8 @@ function findMarkdown(root = ROOT) {
   const found = [];
   const walk = (dir) => {
     for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
-      if (SKIP_DIRS.has(entry.name)) continue;
+      // Folders such as .agents hold instructions for tools, not documents, and GitHub Pages may leave them out.
+      if (SKIP_DIRS.has(entry.name) || (entry.isDirectory() && entry.name.startsWith('.'))) continue;
       const full = path.join(dir, entry.name);
       if (entry.isDirectory()) walk(full);
       else if (entry.name.endsWith('.md')) found.push(toPosix(path.relative(root, full)));

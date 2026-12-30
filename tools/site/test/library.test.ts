@@ -54,7 +54,7 @@ test('every Markdown file in the repository gets a page', () => {
     encoding: 'utf8',
   })
     .split('\0')
-    .filter(Boolean)
+    .filter((rel) => rel && !rel.startsWith('.')) // .agents and .claude hold instructions for tools.
     .sort();
   expect(tracked.length).toBeGreaterThan(30);
   expect(built.pages.map((p) => p.rel).sort()).toEqual(tracked);
